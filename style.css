@@ -1,0 +1,1828 @@
+
+/* VTC Du Bois, licensed 2026-08-09 (vocaltype.co). Two faces only on
+   this site — Dan, 2026-08-04: "no baskerville." Each width class is
+   its own family; both weights are real cuts, so no synthetic bold
+   anywhere. */
+@font-face{font-family:'VTC Du Bois Wide';font-style:normal;font-weight:400;
+font-display:swap;src:url(fonts/VTCDuBois-RegularWide.woff2) format('woff2')}
+@font-face{font-family:'VTC Du Bois Wide';font-style:normal;font-weight:700;
+font-display:swap;src:url(fonts/VTCDuBois-BoldWide.woff2) format('woff2')}
+@font-face{font-family:'VTC Du Bois';font-style:normal;font-weight:400;
+font-display:swap;src:url(fonts/VTCDuBois-Regular.woff2) format('woff2')}
+@font-face{font-family:'VTC Du Bois';font-style:normal;font-weight:700;
+font-display:swap;src:url(fonts/VTCDuBois-Bold.woff2) format('woff2')}
+@font-face{font-family:'VTC Du Bois Narrow';font-style:normal;font-weight:400;
+font-display:swap;src:url(fonts/VTCDuBois-RegularNarrow.woff2) format('woff2')}
+@font-face{font-family:'VTC Du Bois Narrow';font-style:normal;font-weight:700;
+font-display:swap;src:url(fonts/VTCDuBois-BoldNarrow.woff2) format('woff2')}
+/* Charter, self-hosted (typography brief, confirmed by Dan 2026-08-04):
+   the body stack always led with Charter, but the face only existed on
+   Apple devices — Windows and Android read Georgia. Four cuts, free to
+   redistribute (Bitstream 1992; license banked beside the files).
+   Carter drew it at Bitstream in Cambridge — every face here is local. */
+@font-face{font-family:'Charter';font-style:normal;font-weight:400;
+font-display:swap;src:url(fonts/charter_regular.woff2) format('woff2')}
+@font-face{font-family:'Charter';font-style:italic;font-weight:400;
+font-display:swap;src:url(fonts/charter_italic.woff2) format('woff2')}
+@font-face{font-family:'Charter';font-style:normal;font-weight:700;
+font-display:swap;src:url(fonts/charter_bold.woff2) format('woff2')}
+@font-face{font-family:'Charter';font-style:italic;font-weight:700;
+font-display:swap;src:url(fonts/charter_bold_italic.woff2) format('woff2')}
+:root{--bg:#FAF8F4;--fg:#181715;--muted:#6E6960;--line:#E5E0D8;--ui-border:#8a847a;--accent:#7B1E26;
+--accent2:#245C36;--cat-cma:#1d4f7f;--cat-por:#7B1E26;--cat-cof:#344e6c;--cat-res:#5f4478;--cat-app:#8c5d0b;--cat-ord:#0e665e;--card:#ffffff;--code:#F3EFE7;
+--serif:'VTC Du Bois Narrow',Didot,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#15181d;--fg:#e8e6e1;--muted:#9aa1ab;
+--line:#2b3038;--ui-border:#6c737d;--accent:#e08585;--accent2:#7fc9a2;--cat-cma:#7fb0e2;--cat-por:#e08585;--cat-cof:#9bbbe0;--cat-res:#c9a2e2;--cat-app:#f0c46c;--cat-ord:#6ad4c9;--card:#1c2026;--code:#232830}}
+/* a bare URL in running text must break, not widen the page */
+*{box-sizing:border-box}p,li,td,dd,figcaption{overflow-wrap:break-word}
+/* the UA's [hidden] rule loses to any explicit display: our .mrow and
+   .yrail are flex, so hiding them needs to win outright */
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);
+/* serif body (Dan, 2026-07-13): Charter on Apple, Georgia elsewhere;
+   18px base (Dan, 2026-07-14: "the text is so small!") */
+font:18px/1.65 Charter,'Iowan Old Style',Georgia,'Times New Roman',serif}
+/* form controls don't inherit the page font by default — the search
+   box was rendering Arial (typography brief, 2026-08-04) */
+input,textarea,select,button{font-family:inherit}
+/* accessibility: skip link + visible keyboard focus everywhere */
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);
+color:var(--fg);padding:8px 16px;border:2px solid var(--accent2);
+border-radius:8px;z-index:99}
+.skip:focus{left:12px;top:10px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+outline:2px solid var(--accent2);outline-offset:2px;border-radius:3px}
+header{border-bottom:3px double var(--line);padding:14px 20px;display:flex;
+gap:14px;align-items:baseline;flex-wrap:wrap}
+header a.site{font-weight:800;font-size:1.05em;color:var(--accent);text-decoration:none;
+letter-spacing:.01em}header nav a{color:var(--muted);text-decoration:none;margin-right:14px;
+font-size:.92em}header nav a:hover{color:var(--fg)}
+main{max-width:780px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:1.55em;line-height:1.25;margin:.2em 0 .4em}h2{font-size:1.15em;
+margin:1.6em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:1em;margin:1.2em 0 .4em}
+a{color:var(--accent2)}a:hover{text-decoration-thickness:2px}
+ul{padding-left:1.3em}li{margin:.35em 0}
+.meta{color:var(--muted);font-size:.9em;margin-bottom:1.2em}
+.crumb{font-size:.85em;color:var(--muted);margin-bottom:1em}.crumb a{color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.92em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.tag{font-style:italic;color:var(--muted);font-size:.88em}
+.pdf{font-size:.85em;text-decoration:none;border:1px solid var(--line);border-radius:6px;
+padding:1px 7px;background:var(--card);white-space:nowrap}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;
+padding:0;list-style:none}.cardgrid li{border:1px solid var(--line);border-radius:10px;
+padding:10px 14px;background:var(--card);margin:0}.cardgrid a{text-decoration:none;font-weight:600}
+.cardgrid .n{color:var(--muted);font-size:.85em;display:block}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 20px;color:var(--muted);
+font-size:.85em;text-align:center}
+footer .frow{margin:5px auto;max-width:720px;line-height:1.6}
+footer .frow:first-child{font-size:.92em}
+.year{color:var(--muted);font-weight:400}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.dim{color:var(--muted);font-size:.88em}
+td a{text-decoration:none;font-weight:600}
+.cardgrid .d{color:var(--muted);font-size:.85em;display:block;margin-top:3px;font-weight:400}
+blockquote{border-left:3px solid var(--line);margin:0.6em 0;padding:2px 14px;color:var(--muted)}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pipe .step{flex:1 1 170px;border:1px solid var(--line);border-radius:10px;
+padding:8px 12px;background:var(--card)}
+.pipe .step.done{border-left:4px solid var(--accent2)}
+.pipe .step.pend{border-style:dashed;border-left:4px dashed #c78a1b}
+.pipe .step.dim{opacity:.65}
+.pipe .k{display:block;font-size:.72em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.pipe .v{font-weight:700}
+.pipe .d{display:block;font-size:.85em;color:var(--muted)}
+/* the timeline escapes the 780px column on wide screens — five nodes
+   need ~850px and an invisible macOS scrollbar reads as "cut off" */
+.tlwrap{overflow-x:auto;margin:16px 0 4px;width:min(96vw,1100px);
+padding-top:8px;/* dot rings are box-shadows; the scroll box clips them */
+position:relative;left:50%;transform:translateX(-50%);
+scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.tlwrap::-webkit-scrollbar{height:6px}
+.tlwrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.tlwrap .tl{justify-content:center}
+.tl{display:flex;align-items:flex-start;min-width:min-content}
+.tlstep{display:flex;flex-direction:column;align-items:center;text-align:center;
+flex:0 1 auto;min-width:108px;max-width:200px;padding:0 4px;
+word-break:break-word}
+.tlstep .dot{width:16px;height:16px;border-radius:50%;background:var(--accent2);
+box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent2)}
+.tlstep.pend .dot{background:var(--bg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px #c78a1b}
+.tlstep.dim .dot{background:var(--line);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}
+.tlstep.hold .dot{background:#c78a1b;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #c78a1b}
+.tlstep.hold .who{color:var(--cat-app)}
+.tlstep.fail .dot{background:var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
+.tlstep.fail .who{color:var(--accent)}
+.tlstep .lbl{font-size:.7em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:9px}
+.tlstep .who{font-weight:700;margin-top:1px}
+.tlstep .when{font-size:.83em;color:var(--muted)}
+.tlstep.pend .when{color:var(--cat-app);font-weight:600}
+.tlbar{flex:0 1 90px;max-width:130px;height:3px;background:var(--accent2);margin-top:7px;min-width:24px;border-radius:2px}
+.tlbar.pend{background:repeating-linear-gradient(90deg,#c78a1b 0 6px,transparent 6px 11px)}
+.mast{text-align:center;padding:34px 20px 0;max-width:900px;margin:0 auto}
+.mast h1{font-family:var(--serif);
+font-size:2.45em;letter-spacing:.01em;margin:10px 0 6px;color:var(--accent)}
+.mast .dateline{font-size:.78em;letter-spacing:.14em;text-transform:uppercase;
+color:var(--muted);margin:0 0 14px}
+.rule2{border-top:3px double var(--line)}
+.mastnav{padding:10px 0;border-top:1px solid var(--line);border-bottom:3px double var(--line);
+margin-top:14px}
+.mastnav a{color:var(--fg);text-decoration:none;margin:0 13px;font-size:.95em;font-weight:600}
+.mastnav a:hover{color:var(--accent2)}
+/* minimal homepage (Dan, 2026-07-20): C2 masthead, search, three tiles.
+   All selectors scoped/new — Somerville & Medford homepages untouched. */
+.homebody{display:flex;flex-direction:column;min-height:100vh}
+.homebody main{flex:1;display:flex;flex-direction:column;justify-content:center;
+max-width:860px;padding-top:14px;padding-bottom:6vh}
+/* the trust strip pulls the fold-line down; tighten the search→browse gap
+   so the auditor door clears the fold on a laptop (Dan, 2026-07-21) */
+.homebody .homesearch{margin:0}
+.mast .the{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto 4px}
+.mast .the::before,.mast .the::after{content:"";flex:1;border-top:1px solid var(--line)}
+/* nameplate: Du Bois Regular Wide at weight 400 — the Wide has a real
+   bold cut but the nameplate doesn't use it; synthetic bold ruins the
+   face, so 400 is load-bearing. Didot stays as the fallback it always
+   was. Narrow swaps in under 560px. Settled with Dan 2026-08-04 in
+   preview (artifact ba92eaaa); ported verbatim, trial faces swapped
+   for the licensed family. */
+.mast .the span{font-family:'VTC Du Bois Wide',Didot,var(--serif);font-size:.95em;
+letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+.mast h1.didot{font-family:'VTC Du Bois Wide',Didot,var(--serif);font-weight:400;
+font-size:2.6em;margin:0;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+@media(max-width:560px){
+.mast h1.didot,.mast .the span{font-family:'VTC Du Bois Narrow',Didot,var(--serif)}
+}
+/* at Didot's old 2.6em the Wide caps read small against the photo band;
+   the desktop lifts the whole homepage's base to 20px so the dateline,
+   search, tiles and folio keep proportion with the enlarged nameplate,
+   which lands at ~72px (3.6em of the 20px base) */
+@media(min-width:900px){
+.homebody{font-size:20px}
+.mast h1.didot{font-size:3.6em;letter-spacing:.07em}
+.mast .the span{font-size:1.05em}
+}
+/* the folio bar: the stats' three columns fold into the masthead as a
+   ruled volume line — hairlines above and below where the double rule
+   was, spread folio-style edge to edge, all Bold WIDE (the nameplate's
+   own width class — Bold Narrow under a Regular Wide nameplate read as
+   a third font), one color, a clear size step above the dateline. The
+   range, never "since": the archive claims its span, not completeness. */
+.mast .statbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+margin-top:16px;padding:12px 2px 11px;display:flex;justify-content:space-between;
+align-items:baseline;gap:14px;font-family:'VTC Du Bois Wide',Didot,Georgia,serif;
+font-weight:700;text-transform:uppercase;font-size:.82em;letter-spacing:.1em;
+color:var(--fg)}
+.mast .statbar b{font-weight:700;color:inherit}
+/* the label voice (typography brief): the placeholder joins the caps-and-
+   tracking language of the dateline and "or browse" — a label belongs to
+   the masthead's voice; a typed query is content. ONE size for the whole
+   field (placeholder = typed text) so the line box centres what you see
+   — a small placeholder rode the baseline of a big line box and sat low.
+   The magnifying glass carries "this is search" so the type doesn't
+   have to; tracked caps alone made the field read as a banner. */
+.homesearch.big .slab{display:block;margin:0 0 7px;font-size:.72em;letter-spacing:.1em;
+text-transform:uppercase;color:var(--muted)}
+.homesearch.big .srow{display:flex;gap:8px;align-items:stretch}
+.homesearch.big .sfield{position:relative;flex:1 1 auto;min-width:0}
+.homesearch.big input{width:100%;box-sizing:border-box;font-size:.95em;padding:14px 14px 14px 42px;
+letter-spacing:0;border:1px solid var(--line);border-radius:2px;box-shadow:none;
+background:var(--card);color:var(--fg)}
+.homesearch.big input:focus{border-color:var(--fg);outline:none}
+.homesearch.big input:focus-visible{outline:1px solid var(--fg);outline-offset:1px}
+.homesearch.big input::placeholder{color:var(--muted);opacity:1;text-overflow:ellipsis}
+.homesearch.big .sicon{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+width:16px;height:16px;color:var(--muted);pointer-events:none}
+.homesearch.big .sicon svg{width:100%;height:100%;display:block}
+.homesearch.big button{flex:0 0 auto;font:inherit;font-size:.72em;letter-spacing:.1em;
+text-transform:uppercase;padding:0 20px;border:1px solid var(--fg);border-radius:2px;
+background:var(--fg);color:var(--bg);cursor:pointer;box-shadow:none}
+.homesearch.big button:hover{background:transparent;color:var(--fg)}
+.homesearch.big button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
+/* This Monday's agenda: three columns down the page (Dan, 2026-09-12).
+   No overflow container and no script — the reader scans the item number,
+   what it is, and who filed it, and nothing scrolls but the page. */
+.reconnote{border-left:3px solid var(--accent);background:var(--code);
+border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 22px;
+font-size:.92rem;line-height:1.5}
+.reconnote b{font-weight:700}
+.nosubject{color:var(--muted);font-size:.92em;font-style:normal;
+border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:8px 0 0}
+.agband{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 26px}
+.agchip{display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;
+border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 9px;
+background:var(--card);color:var(--muted);font-family:system-ui,sans-serif;
+font-size:.77rem;white-space:nowrap}
+.agchip b{color:var(--fg);font-variant-numeric:tabular-nums}
+.agchip:hover{border-color:var(--accent2);color:var(--fg)}
+.aggrp{margin:0 0 26px}
+.aggrp h3{font-family:system-ui,sans-serif;font-weight:600;font-size:.72rem;
+letter-spacing:.14em;text-transform:uppercase;margin:0;padding-bottom:4px;
+display:flex;align-items:baseline;border-bottom:1.5px solid var(--fg)}
+.aggrp h3 .n{margin-left:auto;font-weight:400;color:var(--muted);letter-spacing:0;
+font-variant-numeric:tabular-nums}
+.aghd,.agrow{display:grid;grid-template-columns:10.5rem 1fr 9.5rem;gap:0 13px}
+/* the agenda earns a wider measure than the prose above it: 780px left
+   the subject column about 400px and every other line wrapped. */
+.agwide{max-width:1000px;margin-left:calc((780px - 1000px)/2)}
+@media(max-width:1040px){.agwide{max-width:100%;margin-left:0}}
+.aghd{font-family:system-ui,sans-serif;font-size:.62rem;letter-spacing:.1em;
+text-transform:uppercase;color:var(--muted);padding:5px 0 4px;
+border-bottom:1px solid var(--line)}
+.agrow{padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.agrow:last-child{border-bottom:none}
+.agrow.hi{background:var(--code);box-shadow:inset 3px 0 0 var(--accent);
+padding-left:8px;margin-left:-11px;padding-right:6px}
+.agitem{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.agid{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;
+color:var(--accent2);text-decoration:none;white-space:nowrap}
+a.agid:hover{text-decoration:underline}
+.agtype{display:inline-block;font-family:system-ui,sans-serif;font-size:.7rem;
+font-weight:600;line-height:1.25;color:var(--fg);background:var(--code);
+border:1px solid var(--line);border-radius:2px;padding:1px 6px}
+.agd{font-size:.9rem;line-height:1.42}
+.agrx{display:inline-block;margin-left:7px;font-family:system-ui,sans-serif;
+font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);
+border:1px solid var(--accent);border-radius:3px;padding:0 4px;vertical-align:1px;
+white-space:nowrap}
+.agw{font-family:system-ui,sans-serif;font-size:.78rem;color:var(--muted);
+line-height:1.35}
+.agw b{display:block;font-weight:600;color:var(--fg)}
+.agw span{display:block}
+.agw em{font-style:normal;opacity:.55}
+.agw i{font-style:normal;color:var(--muted)}
+@media(max-width:700px){
+.aghd{display:none}
+.agrow{grid-template-columns:1fr;gap:3px}
+.agitem{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:6px}
+.agw{margin-top:1px}
+.agw b,.agw span{display:inline}
+/* stacked, a lone em dash reads as litter; the absence is already plain */
+.agw em{display:none}
+.agw b::after{content:", "}
+.agw span:not(:last-child)::after{content:", "}
+}
+.mondaystrip{display:block;margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);
+border-left:3px solid var(--accent2);border-radius:0;background:var(--card);
+text-decoration:none;color:var(--fg);line-height:1.4}
+.mondaystrip:hover b{text-decoration:underline;text-underline-offset:3px}
+.mondaystrip .k{font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mondaystrip b{display:block;margin-top:2px}
+.mondaystrip .n{color:var(--muted);font-size:.9em}
+/* the one label voice below the masthead (Dan, 14 November 2026, the
+   printed-record round): the masthead's small line ("Cambridge,
+   Massachusetts"), Charter caps tracked .1em at .72em, set left on a rule
+   like a newspaper section head. Every label in the region uses it. */
+.homebody .sechead,.homebody .vstrip .vh{display:block;margin:30px 0 0;padding:0 0 7px;
+font:400 .72em/1.4 Charter,'Iowan Old Style',Georgia,serif;letter-spacing:.1em;
+text-transform:uppercase;text-align:left;color:var(--fg);border:0;
+border-bottom:1px solid var(--fg)}
+.homebody .bk{margin-bottom:14px}
+/* the three browse cards (Dan, 2026-11-14: "the three buttons for
+   council, school committee, and other"), the layout of the features
+   block he pasted, ported to plain CSS: a centred card, a faint square
+   grid fading out from the middle, the icon in a small square at its
+   centre, then the title and one line. Three across, stacked on a phone.
+   The grid's 24px squares line up with the 48px icon square, which is
+   why the decorator is 144px (96px on a phone). */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0;list-style:none;margin:0}
+.cards3 li{margin:0}
+.cards3 a{display:flex;flex-direction:column;align-items:flex-start;height:100%;
+border:0;border-radius:0;background:none;
+padding:0;text-decoration:none;color:var(--fg);text-align:left;line-height:1.35}
+.cards3 a:hover .bt,.cards3 a:focus-visible .bt{text-decoration:underline;
+text-underline-offset:3px;text-decoration-thickness:1px}
+.cards3 a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.cards3 .deco{position:relative;display:block;width:144px;height:144px;flex:none;
+-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);
+mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+.cards3 .deco::before{content:"";position:absolute;inset:0;opacity:.16;
+background-image:linear-gradient(to right,var(--fg) 1px,transparent 1px),linear-gradient(to bottom,var(--fg) 1px,transparent 1px);
+background-size:24px 24px}
+.cards3 .ic{position:absolute;inset:0;margin:auto;width:48px;height:48px;
+display:flex;align-items:center;justify-content:center;background:var(--card);
+border-top:1px solid var(--muted);border-left:1px solid var(--muted)}
+.cards3 svg{width:26px;height:26px;color:var(--accent);transition:color .15s}
+.cards3 a:hover svg{color:var(--accent2)}
+.cards3 a.hasph{padding:0;overflow:hidden}
+.cards3 .ph{position:relative;display:block;width:100%;aspect-ratio:3/2;overflow:hidden;margin-bottom:10px;background:#111}
+.cards3 .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.cards3 .ph::after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(to bottom,rgba(0,0,0,0) 40%,rgba(0,0,0,.72) 100%)}
+.cards3 .cr{position:absolute;z-index:1;left:10px;right:10px;bottom:7px;color:#fff;font-size:.66em;
+line-height:1.3;text-align:left;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.cards3 a.hasph .bt{margin-top:0}
+.cards3 a.hasph .bt,.cards3 a.hasph .n{padding:0}
+.cards3 .bt{display:block;margin-top:14px;font-family:'VTC Du Bois',Didot,Georgia,serif;
+font-weight:700;font-size:1.12em;letter-spacing:0;text-transform:none;
+line-height:1.3;text-wrap:balance}
+.cards3 .n{display:block;margin-top:2px;font-size:.8em;color:var(--muted);text-wrap:balance}
+/* latest meetings as a printed docket (Dan, 14 November 2026, the
+   printed-record round): one line per meeting on a three-column grid,
+   date, body in bold, one fact. Hairlines between rows; the section
+   head's rule above the first row and a matching rule below the last.
+   The columns are shared across rows (subgrid) so names and facts line
+   up. The whole row is the link; hover and focus underline the name only.
+   A repeated date leaves its cell blank, kept for screen readers. */
+.latest{margin-top:8px}
+.latest .docket{list-style:none;margin:0;padding:0;display:grid;
+grid-template-columns:4.2em fit-content(22em) 1fr;column-gap:18px;
+border-bottom:1px solid var(--fg)}
+.latest .docket.yr{grid-template-columns:7em fit-content(22em) 1fr}
+.latest li{margin:0;grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.latest li+li{border-top:1px solid var(--line)}
+.latest li a{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;
+padding:9px 0;text-decoration:none;color:var(--fg);line-height:1.4;font-size:.9em}
+.latest time{color:var(--muted);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.latest li.same time{position:absolute;width:1px;height:1px;overflow:hidden;
+clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.latest time{grid-column:1}
+.latest b{grid-column:2;font-weight:700}
+.latest .dkf{grid-column:3;color:var(--fg)}
+.latest li a:hover b,.latest li a:focus-visible b{text-decoration:underline;
+text-underline-offset:3px;text-decoration-thickness:1px}
+.latest li a:focus-visible{outline:none}
+.latest li a:focus-visible b{text-decoration-thickness:2px}
+@media(max-width:540px){
+.latest .docket{grid-template-columns:3.3em 1fr;column-gap:12px}
+.latest .docket.yr{grid-template-columns:5.6em 1fr}
+.latest li a{grid-template-columns:subgrid}
+.latest .dkf{grid-column:2;font-size:.94em;color:var(--muted)}
+.latest .dkf:empty{display:none}
+}
+/* front-page trust strip (Dan, 2026-07-21): the readers' door into the
+   auditor program, sits BELOW the three browse tiles. Hidden until the
+   program has real activity. */
+.vstrip{border:0;border-radius:0;background:none;padding:0;margin-top:8px}
+/* .vh takes the section-head voice (the .sechead rule) */
+.vstrip .vrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;
+gap:4px 12px;text-align:left}
+.vstrip .vnum{font-family:var(--serif);font-weight:700;font-size:1.9em;color:var(--fg);
+line-height:1}
+.vstrip .vcap{color:var(--muted);font-size:.92em}
+.vstrip .vbar{height:6px;border-radius:0;background:var(--code);overflow:hidden;
+margin:12px 0;max-width:440px}
+.vstrip .vbar>div{height:100%;background:var(--fg);border-radius:0}
+.vstrip .vfoot{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 22px;
+font-size:.88em;color:var(--muted)}
+.vstrip .vfoot a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;
+text-decoration-thickness:1px}
+.vstrip .vfoot a:hover{text-decoration-thickness:2px}
+/* ZERO STATE (settled with Dan 2026-08-04, artifact ba92eaaa): before
+   the first auditors exist the strip is an invitation, not a scoreboard
+   — the card chrome drops, a lead sentence explains the programme, and
+   the hero number is what's WAITING, never a nought (a big 0 in this
+   face is a hollow square that reads as a missing glyph; the honest
+   "none verified yet" lives in the sentence, where it belongs). The
+   .zero styles are a modifier: real standings keep the card above. */
+.vstrip.zero{margin:8px 0 0;border:0;background:none;padding:0;
+display:flex;flex-direction:column;gap:0}
+.vstrip .vlead{max-width:62ch;margin:14px 0 0;text-align:left;
+font-size:.92em;line-height:1.65;color:var(--fg)}
+/* the safeguard gets its own line rather than trailing the invitation */
+.vstrip .vlead span{display:block;color:var(--muted)}
+.vstrip .vzero{display:flex;align-items:baseline;justify-content:flex-start;
+gap:14px;margin:22px 0 0;max-width:56ch;text-align:left}
+.vstrip .vznum{font-family:'VTC Du Bois Wide',Didot,Georgia,serif;
+font-weight:700;font-size:2.15em;line-height:1;color:var(--fg);flex:none}
+.vstrip .vzcap{font-size:.86em;line-height:1.55;color:var(--muted)}
+.vstrip.zero .vfoot{display:flex;flex-wrap:wrap;justify-content:flex-start;
+gap:10px 22px;margin-top:18px;border:0;padding:0}
+/* Two doors, read at a glance: join, or come back. A returning auditor
+   had no door at all before, and the block led with proof instead of
+   with the thing to do (Dan, 2026-08-27). */
+.vstrip .vdoors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:0 28px;margin:16px 0 0;max-width:62ch}
+/* the two doors are ruled entries, not cards: a hairline above each, the
+   name in bold, one line under it */
+.vstrip .vdoor{display:flex;flex-direction:column;gap:3px;padding:12px 0 4px;
+border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+text-decoration:none;color:var(--fg)}
+.vstrip .vdoor b{font-weight:700;font-size:.95em;color:var(--fg)}
+.vstrip .vdoor:hover b,.vstrip .vdoor:focus-visible b{text-decoration:underline;
+text-underline-offset:3px;text-decoration-thickness:1px}
+.vstrip .vdoor span{font-size:.86em;line-height:1.5;color:var(--muted)}
+.vstrip .vproof{margin-top:18px;padding-top:12px;
+border-top:1px solid var(--line)}
+.vstrip .vproof:last-child{margin-bottom:0}
+.vstrip .vproof .vrow:only-child{margin:0}
+.vstrip .vproof .vrow{margin:0}
+.vstrip .vproof .vfoot{border:0;padding:0;margin-top:12px;font-size:.86em}
+@media(max-width:620px){.vstrip .vzero{flex-direction:column;align-items:flex-start;
+text-align:left;gap:6px}}
+.vstrip .vnudge{text-align:left;font-size:.84em;margin:9px 0 0;color:var(--muted)}
+.vstrip .vnudge a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+/* interior nameplate (Dan, 2026-07-20: site-wide) + board chips.
+   Old header/.site styles kept above — Somerville & Medford still use them. */
+header.h2{border-bottom:3px double var(--line);padding:14px 20px;display:flex;
+gap:12px 18px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+header.h2 .site2{font-family:'VTC Du Bois Wide',Didot,var(--serif);font-weight:400;letter-spacing:.09em;
+text-transform:uppercase;color:var(--fg);text-decoration:none;font-size:1.05em}
+header.h2 .site2 .t{color:var(--muted);font-size:.72em;letter-spacing:.32em;margin-right:7px}
+/* the nameplate is Regular Wide everywhere the homepage is (weight 400
+   is load-bearing there; the interior wears the same cut), and it
+   follows the homepage's Narrow swap on small screens */
+@media(max-width:560px){
+header.h2 .site2{font-family:'VTC Du Bois Narrow',Didot,var(--serif)}
+}
+header.h2 nav a{color:var(--muted);text-decoration:none;margin-left:14px;
+font-size:.76em;letter-spacing:.11em;text-transform:uppercase;margin-right:0}
+header.h2 nav a:hover{color:var(--accent2)}
+.pagesub{color:var(--muted);font-size:.9em;margin:-.2em 0 1.4em}
+.bchips{display:flex;flex-direction:column;gap:8px;padding:0;list-style:none;margin:0}
+.bchips li{margin:0}
+.bchips a{display:flex;align-items:center;gap:13px;border:1px solid var(--line);
+border-radius:999px;background:var(--card);padding:12px 24px 12px 18px;
+text-decoration:none;color:var(--fg);font-family:var(--serif);font-weight:700;
+font-size:1.05em;line-height:1.35;transition:border-color .15s,color .15s}
+.bchips a:hover{border-color:var(--accent2);color:var(--accent2)}
+.bchips svg{width:26px;height:26px;color:var(--accent);flex:none;transition:color .15s}
+.bchips a:hover svg{color:var(--accent2)}
+/* the council page's sub-portal: the same pill, laid two across, each
+   saying how much is behind it (Dan, 2026-07-25) */
+.bchips.portal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.bchips.portal a{border-radius:14px;padding:13px 16px;font-size:1em;align-items:flex-start}
+.bchips.portal svg{width:23px;height:23px;margin-top:1px}
+.bchips .csub{display:block;font-weight:400;font-size:.7em;
+letter-spacing:.02em;color:var(--muted);margin-top:2px}
+.bchips a:hover .csub{color:var(--accent2)}
+/* the term line reads as a dateline over the faces, not fine print
+   (Dan, 2026-07-25: "make it a bit more prominent") */
+.termline{font-family:var(--serif);font-size:.96em;font-weight:600;
+color:var(--fg);margin:-.15em 0 .1em;text-align:center}
+/* roster history: a council is a row of people, so set it as chips. A
+   name recurs across terms and the chips link both ways — name to that
+   person's career, term back to its council (Dan, 2026-07-31: "these
+   are chips ... it needs to be more readable, more interactive"). */
+.chiprow{display:flex;flex-wrap:wrap;gap:7px 8px;margin:0 0 .2em}
+.chiprow.tight{gap:5px 6px;margin-top:5px}
+.pchip,.tchip{display:inline-flex;flex-direction:column;align-items:flex-start;
+border:1px solid var(--line);border-radius:999px;background:var(--card);
+padding:5px 13px;text-decoration:none;color:var(--fg);font-size:.86em;
+line-height:1.3;transition:border-color .15s,background .15s}
+.pchip:hover,.tchip:hover{border-color:var(--accent2);background:var(--code)}
+.tchip{font-size:.78em;padding:3px 10px;font-variant-numeric:tabular-nums}
+.pchip .pr,.tchip .pr{font-size:.62em;letter-spacing:.09em;
+text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:1px}
+.pchip .pn3{font-size:.68em;color:var(--muted);font-style:italic;margin-top:1px}
+.pchip.mayor,.tchip.mayor{border-color:var(--accent);border-width:2px;
+padding:4px 12px}
+.tchip.mayor{padding:2px 9px}
+.pchip.vice,.tchip.vice{border-color:var(--accent);border-style:dashed}
+.pchip.disp{border-style:dotted;color:var(--muted)}
+.pchip.disp .pr{color:var(--muted)}
+details.rfold .rsrc{font-size:.8em;color:var(--muted);margin:0 0 1em;max-width:70ch}
+details.rfold .rsrc b{color:var(--fg);font-weight:600}
+.rpeople li .pmeta{color:var(--muted);font-size:.8em;margin-left:8px}
+/* roster views: 43 terms of nine chips is a wall — one view at a time
+   (by term / by member), and each term folds shut so the page reads as a
+   list of councils until one is opened (Dan, 2026-08-04: "accordion
+   menus ... instead of it just being this long page") */
+.viewtog{display:inline-flex;margin:.9em 0 .2em;border:1px solid var(--line);
+border-radius:999px;overflow:hidden;background:var(--card)}
+.viewtog button{font:inherit;font-size:.82em;padding:7px 18px;border:0;
+background:none;color:var(--muted);cursor:pointer}
+.viewtog button.on{background:var(--code);color:var(--fg);font-weight:600}
+.viewtog button+button{border-left:1px solid var(--line)}
+details.rfold{border-bottom:1px solid var(--line)}
+details.rfold>summary{cursor:pointer;list-style:none;display:flex;
+flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:.5em 0}
+details.rfold>summary::-webkit-details-marker{display:none}
+details.rfold>summary::before{content:"▸";color:var(--muted);
+font-size:.8em;margin-right:2px}
+details.rfold[open]>summary::before{content:"▾"}
+details.rfold>summary:hover .rterm{color:var(--accent2)}
+details.rfold>summary .rterm{margin:0}
+details.rfold>summary .rmayor{font-size:.82em;color:var(--muted)}
+details.rfold .chiprow{padding:.2em 0 .9em}
+/* the archive's year bands: one per record system, so the grid stops
+   being 84 undifferentiated years */
+.rterm{font-family:var(--serif);font-size:1.05em;margin:1.5em 0 .4em}
+.rost{list-style:none;padding:0;margin:0 0 .2em;font-size:.94em}
+.rost li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;
+margin:.18em 0;padding:.16em 0;border-bottom:1px solid var(--line)}
+.rost li:last-child{border-bottom:none}
+.rost .rr{flex:0 0 92px;font-size:.68em;letter-spacing:.09em;
+text-transform:uppercase;color:var(--muted)}
+.rost .rn{font-weight:600}
+.rost .rnote{flex:1 1 100%;margin-left:102px;font-size:.78em;color:var(--muted);
+font-style:italic;line-height:1.45}
+/* the meetings tool: filter box, year rail, era marking */
+.mfind{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:14px 0 12px}
+.mfind input{flex:1 1 260px;padding:10px 15px;font:inherit;font-size:.95em;
+border:2px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg)}
+.mfind input:focus{border-color:var(--accent2);outline:none}
+.mcount{margin:0;font-size:.8em;color:var(--accent2);font-weight:600}
+.yrail{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.yrail a{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);
+border-radius:999px;background:var(--card);padding:4px 12px;font-size:.86em;
+text-decoration:none;color:var(--fg);font-family:var(--serif);font-weight:700}
+.yrail a:hover{border-color:var(--accent2);color:var(--accent2)}
+.yrail .yn{font-size:.72em;font-weight:400;color:var(--muted)}
+.yrail a:hover .yn{color:var(--accent2)}
+.ymark{scroll-margin-top:14px}
+/* while filtering, a year's full tally would contradict what's shown */
+body.mfiltering .ymark .year,body.mfiltering .ymark .ertag{display:none}
+.ertag{font-size:.58em;letter-spacing:.09em;text-transform:uppercase;
+color:var(--muted);border:1px solid var(--line);border-radius:999px;
+padding:1px 9px;margin-left:9px;vertical-align:2px;white-space:nowrap;
+font-family:var(--serif);font-weight:400}
+/* recovered-era rows: dashed edge = the record is partial, not missing */
+.mrow.rec{border-style:dashed}
+.mrow.rec .cal .dd{color:var(--muted)}
+.rnow{font-size:.62em;letter-spacing:.08em;text-transform:uppercase;
+color:var(--accent);border:1px solid var(--accent);border-radius:999px;
+padding:1px 8px;margin-left:9px;vertical-align:2px;white-space:nowrap}
+/* by-member: one row per person, never a four-column table on a phone */
+.rpeople{list-style:none;padding:0;margin:.4em 0 0}
+.rpeople li{border-bottom:1px solid var(--line);padding:.5em 0;margin:0}
+.rpeople li:last-child{border-bottom:none}
+.rpeople .pn2{font-family:var(--serif);font-weight:700;font-size:1.02em;
+display:block}
+.rpeople .pmeta{font-size:.82em;color:var(--muted);display:block;margin-top:1px}
+.rpeople .phon{font-size:.82em;color:var(--accent);display:block;margin-top:1px}
+/* board pages: current-members strip + calendar meeting list (Dan, 2026-07-20) */
+.members{display:flex;flex-wrap:wrap;justify-content:center;
+gap:18px 22px;margin:18px 0 8px}
+.member{width:118px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
+.member img,.member .minit{width:92px;height:92px;border-radius:50%;object-fit:cover;
+border:3px solid var(--line);display:flex;align-items:center;justify-content:center;
+font-family:var(--serif);font-weight:700;font-size:1.35em;background:var(--code);color:var(--muted)}
+/* fixed three-line box so names of any length leave the role and status
+   lines on the same baseline across a row ("Jivan Sobrinho-Wheeler" runs
+   to three lines in a 118px card; everyone else to one or two) */
+.member .mn{font-family:var(--serif);font-weight:700;font-size:.88em;
+line-height:1.25;display:flex;align-items:center;justify-content:center;
+min-height:3.75em}
+.member .mr{font-size:.68em;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.member .mv{font-size:.66em;margin-top:1px;color:var(--muted);line-height:1.4}
+.member .mv .mvy{display:block}
+.member .mv a{text-decoration:none;font-weight:600}
+.member .mv.dim{font-style:italic}
+/* the presiding officers get their own row above the rest, centred —
+   but no rule, no ring, no colour of their own. They are councillors
+   like everyone else and a divider read as a separate category
+   (Dan, 2026-07-31: "not, like, in a separate category"). Position
+   alone does the work; the role label under each face says the rest. */
+.members.presiding{margin-bottom:0}
+.members.presiding+.members{margin-top:14px}
+.member .texp{color:var(--cat-app);font-style:italic}
+blockquote.callout{border-left:3px solid #c78a1b;background:rgba(199,138,27,.06);
+padding:6px 14px;margin:.8em 0;color:var(--fg)}
+.eyebrow{font-size:.72em;letter-spacing:.13em;text-transform:uppercase;
+color:var(--muted);margin:1.3em 0 .3em}
+.msrc{color:var(--muted);font-size:.8em;font-style:italic;margin:4px 0 10px}
+/* the credit sits under a centred roster, so centre it too — left-set
+   under centred faces read as unbalanced (Dan, 2026-07-31) */
+.members+.msrc{text-align:center;margin-top:10px}
+/* the uniform committee bio: composition, then the rule's own purposes */
+.cbio{margin:.2em 0 0;font-size:.98em}
+.cbio .cref{color:var(--muted);font-size:.86em}
+.cpurp{margin:.1em 0 .2em;padding-left:1.15em;font-size:.92em}
+.cpurp li{margin:.28em 0;color:var(--fg)}
+/* chips carrying a sub-line align to the top, like the portal's do */
+.bchips a{align-items:flex-start}
+/* the two committees of the whole, pinned above the alphabetical nine:
+   the accent edge is the only thing that separates the groups */
+.bchips.pinned{margin-bottom:8px}
+.bchips.pinned a{border-left:4px solid var(--accent)}
+.bchips.pinned a:hover{border-left-color:var(--accent2)}
+.mrow.cxl{opacity:.55}
+.cxltag{font-size:.62em;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+border:1px solid var(--accent);border-radius:999px;padding:0 8px;margin-left:8px;
+vertical-align:2px;white-space:nowrap}
+.statband{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;
+margin:26px 0}
+.stat{border:1px solid var(--line);border-radius:12px;background:var(--card);
+padding:14px 16px;text-align:center;text-decoration:none;display:block}
+.stat .n{font-family:var(--serif);font-size:2em;
+font-weight:700;color:var(--fg);display:block;line-height:1.15}
+.stat .k{font-size:.74em;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:6px 0 26px}
+.featcard{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px}
+.featcard.fresh{border-left:4px solid var(--accent2)}
+.featcard.wait{border-left:4px solid #c78a1b}
+.featcard .k{font-size:.74em;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.featcard .big{font-family:var(--serif);font-size:1.5em;font-weight:700;line-height:1.25}
+.featcard p{margin:.5em 0}
+.homesearch{margin:0 0 26px}
+.homesearch input{width:100%;padding:12px 16px;font-size:1.05em;border:2px solid var(--line);
+border-radius:12px;background:var(--card);color:var(--fg)}
+.chips{margin-top:10px}
+.chips a{display:inline-block;border:1px solid var(--line);border-radius:999px;background:var(--card);
+padding:3px 13px;margin:0 6px 6px 0;font-size:.88em;text-decoration:none;color:var(--fg)}
+.chips a:hover{border-color:var(--accent2)}
+.chips a.on{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+mark{background:rgba(199,138,27,.35);color:inherit;padding:0 1px;border-radius:2px}
+.hit{display:flex;gap:14px;margin:.8em 0;align-items:baseline}
+.hit .hd{flex:0 0 118px;color:var(--accent2);font-weight:700;font-size:.85em;text-align:right;white-space:nowrap}
+.hit .hb{flex:1;min-width:0}
+@media(max-width:540px){.hit{display:block}.hit .hd{text-align:left;display:block;margin-bottom:2px}}
+/* meetings index: month-grouped rows, not a data table */
+.month{font-size:.78em;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+margin:1.6em 0 .5em;border:none;padding:0}
+.mrow{display:flex;gap:14px;align-items:center;border:1px solid var(--line);
+border-radius:12px;background:var(--card);padding:10px 16px;margin:8px 0;
+text-decoration:none;color:var(--fg)}
+.mrow:hover{border-color:var(--accent2)}
+.mrow .cal{flex:0 0 52px;text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.mrow .cal .dd{font-family:var(--serif);font-size:1.5em;
+font-weight:700;line-height:1.1;display:block;color:var(--accent)}
+.mrow .cal .dw{font-size:.68em;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.mrow .mb{flex:1;min-width:0}
+.mrow .mt{font-weight:700}
+.mrow .mc{display:block;color:var(--muted);font-size:.85em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow .mt{display:block}
+.mrow .mn{flex:0 0 auto;font-family:var(--serif);font-size:1.15em;font-weight:700;
+color:var(--accent2);white-space:nowrap}
+.mrow .mn .u{display:block;font-family:-apple-system,sans-serif;font-size:.6em;font-weight:400;
+color:var(--muted);text-transform:uppercase;letter-spacing:.07em;text-align:right}
+/* meeting pages: agenda item tiles instead of walls of text */
+.secband{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.secband a{border:1px solid var(--line);border-radius:999px;background:var(--card);
+padding:3px 13px;font-size:.85em;text-decoration:none;color:var(--fg)}
+.secband a b{color:var(--accent2)}
+.igrid{display:grid;grid-template-columns:1fr;gap:10px;
+padding:0;list-style:none;margin:.6em 0 1.4em}
+/* agenda sections that carried no tracked item: the official outline
+   stays complete, but never competes with the tiles */
+.asec{color:var(--muted);font-size:.9em;margin:.3em 0}
+.asec b{font-family:var(--serif);color:var(--fg);opacity:.7;margin-right:7px}
+.itile{border:1px solid var(--line);border-left-width:5px;border-radius:12px;
+background:var(--card);padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.itile .code{align-self:flex-start;font-family:ui-monospace,Menlo,monospace;font-size:.72em;
+font-weight:700;border-radius:6px;padding:1px 7px;letter-spacing:.02em}
+/* the chip: every referencable item's plain-English identity (Dan,
+   2026-07-13) — official code demoted to hover + .ocode in the footer */
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+padding:2px 11px 2px 8px;font-size:.8em;font-weight:700;text-decoration:none;
+border:1px solid;line-height:1.5;align-self:flex-start;
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chip .num{font-weight:400;opacity:.75}
+.itile .hl{font-size:.98em;line-height:1.5;display:-webkit-box;-webkit-line-clamp:6;
+-webkit-box-orient:vertical;overflow:hidden}
+/* the type ledgers are the one place a reader is deciding WHICH item to
+   open, so the ask is shown whole — the six-line clamp above is for the
+   meeting pages, where the tile is a glance and the item page is a click
+   away (Dan, 2026-08-01) */
+.igrid.full .itile .hl{display:block;-webkit-line-clamp:none;overflow:visible}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.obadge{font-size:.78em;font-weight:600;color:var(--muted);
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.decided{font-size:.9em;margin:.3em 0}
+.doccards{display:flex;flex-direction:column;gap:8px;margin:6px 0 16px}
+.doccard{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;
+border:1px solid var(--line);border-radius:10px;background:var(--card);
+padding:8px 14px;font-size:.9em}
+.doccard .dk{font-weight:600}.doccard .dp{color:var(--muted);font-size:.85em}
+/* flex items default to min-width:auto, so a bare meeting URL sized the
+   card wider than the phone; let them shrink and the URL then wraps */
+.doccard>*{min-width:0}
+.citebtn{border:1px solid var(--line);border-radius:8px;background:var(--card);
+color:var(--fg);padding:3px 12px;font-size:.82em;cursor:pointer;
+font-family:inherit}
+.citebtn:hover{border-color:var(--accent2);color:var(--accent2)}
+.itile .hl::first-letter{text-transform:uppercase}
+.itile .by{color:var(--muted);font-size:.8em}
+.itile .proc{font-size:.7em;color:var(--muted);border:1px dashed var(--line);
+border-radius:6px;padding:1px 7px;letter-spacing:.02em}
+/* the 2025 Calendar section: three groups under one heading, the clerk's
+   order (preview 1 of 6 October 2026) */
+.calnote{color:var(--muted);font-size:.92em;max-width:62ch;margin:0 0 14px}
+h3.calgrp{font-family:var(--serif);font-size:1.05em;margin:18px 0 8px;display:flex;align-items:baseline;gap:8px}
+h3.calgrp .year{font-weight:400;color:var(--muted);font-size:.85em}
+h3.calgrp:first-of-type{margin-top:4px}
+.itile .calno{font-family:ui-monospace,Menlo,monospace;font-size:.68em;color:var(--muted);
+border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+/* a tile the record shows no vote on that night */
+.obadge.o-none{color:var(--muted);font-weight:500;font-style:italic}
+/* a 2025 special-meeting page: the call, the roll, the votes */
+.callnote{color:var(--muted);font-size:.92em;max-width:62ch;margin:0 0 12px}
+.rollbox{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;max-width:62ch;margin:0 0 6px}
+.rollbox h2{margin:0 0 .35em;font-size:1.15em}
+.rollbox p{margin:.25em 0;font-size:.95em}
+.rollbox .pres b{color:var(--accent2)}
+.spoken .aside{margin:4px 0 4px 17px;color:var(--muted);font-size:.9em;font-style:italic;border-left:3px dotted var(--line);padding-left:14px}
+.spoken .sq .lab{display:inline-block;font:600 .72em/1 -apple-system,system-ui,sans-serif;letter-spacing:.04em;
+text-transform:uppercase;color:var(--accent2);border:1px solid currentColor;border-radius:999px;padding:3px 8px;margin-right:8px;vertical-align:middle}
+.spoken .sq .lab.fail{color:var(--accent)}
+.spoken .cn{margin:.1em 0 .3em;color:var(--muted);font-size:.88em}
+.mrow .mc.sp{color:var(--fg)}
+.itile .ocode{font-family:ui-monospace,Menlo,monospace;font-size:.68em;
+color:var(--muted);margin-left:auto}
+.itile .tt{font-size:.9em;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;
+-webkit-box-orient:vertical;overflow:hidden}
+.itile .tfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto}
+.itile .tag2{font-size:.72em;color:var(--muted);border:1px solid var(--line);
+border-radius:999px;padding:0 8px}
+a.tag2{text-decoration:none}a.tag2:hover{color:var(--accent2);border-color:var(--accent2)}
+a.tag{text-decoration:none}
+/* the type ledgers fold year by year (Dan, 2026-08-01: "an accordion
+   could do wonders") — the newest year arrives open, the rest are one
+   summary row each, so the page's first screen is the whole record */
+details.ybox>summary{cursor:pointer;border-bottom:1px solid var(--line);
+margin:1.4em 0 .5em;padding-bottom:.25em}
+details.ybox>summary:hover h2{color:var(--accent2)}
+details.ybox>summary h2{display:inline-block;margin:0 0 .1em;border:0;
+padding:0}
+/* meeting pages: every agenda section can fold, but all arrive open —
+   the record shows whole, the reader collapses what they're done with
+   (Dan, 2026-08-04: "collapse the city manager's agenda"). Open by
+   default also keeps every #section deep link landing where it claims. */
+details.sfold>summary{cursor:pointer;list-style:none;display:flex;
+align-items:baseline;gap:9px}
+details.sfold>summary::-webkit-details-marker{display:none}
+details.sfold>summary::before{content:"▾";color:var(--muted);
+font-size:.8em;flex:none}
+details.sfold:not([open])>summary::before{content:"▸"}
+details.sfold>summary:hover h2{color:var(--accent2)}
+details.sfold>summary h2{flex:1;min-width:0}
+/* second fold: a year opens to its months, not to a wall of tiles */
+details.mbox{margin:.2em 0 .2em 2px}
+details.mbox>summary{cursor:pointer}
+details.mbox>summary:hover h3{color:var(--accent2)}
+details.mbox>summary h3{display:inline-block;margin:.15em 0}
+/* issue pages: letter volume as year aggregates (ethics-safe; colorblind-safe non-red/green pair) */
+.stance{display:inline-block;border-radius:6px;padding:0 8px;font-size:.85em;font-weight:600}
+.stance.pro{background:color-mix(in srgb,var(--cat-cma) 12%,var(--card));color:var(--cat-cma)}
+.stance.anti{background:color-mix(in srgb,var(--cat-app) 14%,var(--card));color:var(--cat-app)}
+.yearbar{display:flex;align-items:center;gap:8px;margin:.2em 0}
+.yearbar .bar{height:14px;background:var(--cat-cma);border-radius:3px;min-width:2px}
+/* Category colors: WCAG 2.1 AA (>=4.5:1 text) and never red/green paired */
+.t-cma{border-left-color:var(--cat-cma)}.t-cma .code{background:color-mix(in srgb,var(--cat-cma) 11%,var(--card));color:var(--cat-cma)}
+.t-por{border-left-color:var(--cat-por)}.t-por .code{background:color-mix(in srgb,var(--cat-por) 10%,var(--card));color:var(--cat-por)}
+.t-cof{border-left-color:var(--cat-cof)}.t-cof .code{background:color-mix(in srgb,var(--cat-cof) 10%,var(--card));color:var(--cat-cof)}
+.t-res{border-left-color:var(--cat-res)}.t-res .code{background:color-mix(in srgb,var(--cat-res) 11%,var(--card));color:var(--cat-res)}
+.t-app{border-left-color:var(--cat-app)}.t-app .code{background:color-mix(in srgb,var(--cat-app) 12%,var(--card));color:var(--cat-app)}
+.t-ord{border-left-color:var(--cat-ord)}.t-ord .code{background:color-mix(in srgb,var(--cat-ord) 10%,var(--card));color:var(--cat-ord)}
+.t-x{border-left-color:var(--line)}.t-x .code{background:var(--code);color:var(--muted)}
+.t-mot{border-left-color:var(--cat-por)}.t-mot .code{background:color-mix(in srgb,var(--cat-por) 10%,var(--card));color:var(--cat-por)}
+.t-rec{border-left-color:var(--cat-cma)}.t-rec .code{background:color-mix(in srgb,var(--cat-cma) 11%,var(--card));color:var(--cat-cma)}
+.t-cma .chip{color:var(--cat-cma);border-color:color-mix(in srgb,var(--cat-cma) 34%,var(--line));background:color-mix(in srgb,var(--cat-cma) 9%,var(--card))}.t-cma .chip .dot{background:var(--cat-cma)}
+.t-por .chip{color:var(--cat-por);border-color:color-mix(in srgb,var(--cat-por) 34%,var(--line));background:color-mix(in srgb,var(--cat-por) 8%,var(--card))}.t-por .chip .dot{background:var(--cat-por)}
+.t-cof .chip{color:var(--cat-cof);border-color:color-mix(in srgb,var(--cat-cof) 34%,var(--line));background:color-mix(in srgb,var(--cat-cof) 8%,var(--card))}.t-cof .chip .dot{background:var(--cat-cof)}
+.t-res .chip{color:var(--cat-res);border-color:color-mix(in srgb,var(--cat-res) 34%,var(--line));background:color-mix(in srgb,var(--cat-res) 9%,var(--card))}.t-res .chip .dot{background:var(--cat-res)}
+.t-app .chip{color:var(--cat-app);border-color:color-mix(in srgb,var(--cat-app) 36%,var(--line));background:color-mix(in srgb,var(--cat-app) 11%,var(--card))}.t-app .chip .dot{background:var(--cat-app)}
+.t-ord .chip{color:var(--cat-ord);border-color:color-mix(in srgb,var(--cat-ord) 34%,var(--line));background:color-mix(in srgb,var(--cat-ord) 8%,var(--card))}.t-ord .chip .dot{background:var(--cat-ord)}
+.t-x .chip{color:var(--muted);border-color:var(--line);background:var(--code)}.t-x .chip .dot{background:var(--muted)}
+.t-mot .chip{color:var(--cat-por);border-color:color-mix(in srgb,var(--cat-por) 34%,var(--line));background:color-mix(in srgb,var(--cat-por) 8%,var(--card))}.t-mot .chip .dot{background:var(--cat-por)}
+.t-rec .chip{color:var(--cat-cma);border-color:color-mix(in srgb,var(--cat-cma) 34%,var(--line));background:color-mix(in srgb,var(--cat-cma) 9%,var(--card))}.t-rec .chip .dot{background:var(--cat-cma)}
+/* item pages: compact meta bar + lead paragraph */
+.metabar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+border:1px solid var(--line);border-radius:10px;background:var(--card);
+padding:8px 14px;margin:10px 0 16px;font-size:.9em}
+.lead{font-size:1.08em;line-height:1.7;margin:.4em 0 .2em}
+.lawquote{border-left:4px solid var(--accent2);margin:.6em 0 .4em;
+padding:8px 16px;background:var(--card);border-radius:0 10px 10px 0;
+font-style:italic;line-height:1.6}
+.typenote{color:var(--muted);font-size:.92em;margin:.1em 0 1em;
+font-style:italic}
+.oblig{border:1.5px solid rgba(30,90,58,.45);border-radius:12px;
+background:rgba(30,90,58,.06);padding:10px 16px;margin:12px 0;
+line-height:1.55}.oblig b{color:var(--accent2)}
+/* inline-block: the official-term parenthetical never splits mid-phrase */
+.ohow{font-weight:400;font-size:.85em;color:var(--muted);display:inline-block}
+.crumbdef{text-decoration:underline dotted var(--muted);
+text-underline-offset:3px;cursor:help}
+.kicker{margin:.3em 0 -.4em}
+abbr{text-decoration:underline dotted var(--muted);text-underline-offset:3px;
+cursor:help}
+.leadby{color:var(--muted);font-size:.95em;margin:0 0 1em}
+.docsec{border:1px solid var(--line);border-radius:12px;background:var(--card);
+padding:14px 18px;margin:6px 0 18px}
+.docsec .dochd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;
+margin-bottom:8px}
+.docsec .dochd b{font-size:.8em;text-transform:uppercase;letter-spacing:.07em;
+color:var(--muted)}
+.docsec .doctext{max-height:none}
+.docflow p{margin:.5em 0;line-height:1.6;white-space:pre-line}
+.docflow .docph{font-weight:700;margin:1.1em 0 .3em;font-size:1.02em}
+.sprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.sprow .splbl{font-size:.78em;text-transform:uppercase;letter-spacing:.07em;
+color:var(--muted);margin-right:2px}
+.sponsor{display:inline-flex;align-items:center;gap:7px;border:1px solid
+var(--line);border-radius:999px;background:var(--card);padding:2px 12px
+2px 3px;font-size:.9em}
+.sponsor img,.sponsor .vinit{width:28px;height:28px;border-radius:50%;
+object-fit:cover;display:inline-flex;align-items:center;
+justify-content:center;background:var(--code);font-size:.7em;font-weight:700}
+.sponsor.noface{padding:2px 12px}
+/* consensus facepile: overlapping avatars, one calm row */
+.fpile{display:flex;flex-wrap:wrap;padding:0 0 0 8px;margin:6px 0;
+list-style:none}
+.fpile .voter{margin-left:-9px;display:block}
+.fpile .voter img,.fpile .voter .vinit{width:38px;height:38px;
+border-radius:50%;border:2.5px solid var(--card);object-fit:cover;
+display:inline-flex;align-items:center;justify-content:center;
+background:var(--code);font-size:.65em;font-weight:700}
+.fpile .voter .vn{position:absolute;width:1px;height:1px;overflow:hidden;
+clip:rect(0 0 0 0)}
+.voter.v-pres img,.voter.v-pres .vinit{box-shadow:0 0 0 3px #4a7ab5}
+h3[title]{cursor:help;text-decoration:underline dotted var(--muted);
+text-underline-offset:3px}
+.itemchip{display:inline-flex;align-items:center;gap:5px;border:1px solid;
+border-radius:999px;padding:0 9px 0 6px;font-size:.85em;font-weight:600;
+text-decoration:none;line-height:1.6;
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.itemchip .dot{width:7px;height:7px;border-radius:50%}
+.itemchip .num{font-weight:400;opacity:.75}
+.c-cma{color:var(--cat-cma);border-color:color-mix(in srgb,var(--cat-cma) 34%,var(--line));background:color-mix(in srgb,var(--cat-cma) 9%,var(--card))}.c-cma .dot{background:var(--cat-cma)}
+.c-por{color:var(--cat-por);border-color:color-mix(in srgb,var(--cat-por) 34%,var(--line));background:color-mix(in srgb,var(--cat-por) 8%,var(--card))}.c-por .dot{background:var(--cat-por)}
+.c-cof{color:var(--cat-cof);border-color:color-mix(in srgb,var(--cat-cof) 34%,var(--line));background:color-mix(in srgb,var(--cat-cof) 8%,var(--card))}.c-cof .dot{background:var(--cat-cof)}
+.c-res{color:var(--cat-res);border-color:color-mix(in srgb,var(--cat-res) 34%,var(--line));background:color-mix(in srgb,var(--cat-res) 9%,var(--card))}.c-res .dot{background:var(--cat-res)}
+.c-app{color:var(--cat-app);border-color:color-mix(in srgb,var(--cat-app) 36%,var(--line));background:color-mix(in srgb,var(--cat-app) 11%,var(--card))}.c-app .dot{background:var(--cat-app)}
+.c-ord{color:var(--cat-ord);border-color:color-mix(in srgb,var(--cat-ord) 34%,var(--line));background:color-mix(in srgb,var(--cat-ord) 8%,var(--card))}.c-ord .dot{background:var(--cat-ord)}
+.c-x{color:var(--muted);border-color:var(--line);background:var(--code)}.c-x .dot{background:var(--muted)}
+.c-sc{color:var(--cat-res);border-color:color-mix(in srgb,var(--cat-res) 34%,var(--line));background:color-mix(in srgb,var(--cat-res) 9%,var(--card))}.c-sc .dot{background:var(--cat-res)}
+.k-mot{color:var(--cat-por);border-color:color-mix(in srgb,var(--cat-por) 34%,var(--line));background:color-mix(in srgb,var(--cat-por) 8%,var(--card))}.k-mot .dot{background:var(--cat-por)}
+.k-rec{color:var(--cat-cma);border-color:color-mix(in srgb,var(--cat-cma) 34%,var(--line));background:color-mix(in srgb,var(--cat-cma) 9%,var(--card))}.k-rec .dot{background:var(--cat-cma)}
+.itemlist li{margin:.3em 0}
+/* item pages: outcome banner + roll call (Dan, 2026-07-13 — the answer
+   to "what happened?" comes first, with faces on the votes) */
+.obanner{display:flex;align-items:center;gap:10px;border-radius:12px;
+padding:10px 16px;margin:12px 0;font-weight:700;font-size:1.05em;
+border:1.5px solid var(--line);background:var(--card)}
+.obanner .oe{font-size:1.3em}
+.obanner.o-pass{border-color:rgba(30,90,58,.45);background:rgba(30,90,58,.07);color:var(--accent2)}
+.obanner.o-fail{border-color:rgba(127,29,29,.45);background:rgba(127,29,29,.06);color:var(--accent)}
+.obanner.o-hold{border-color:color-mix(in srgb,var(--cat-app) 50%,var(--line));background:color-mix(in srgb,var(--cat-app) 10%,var(--card));color:var(--cat-app)}
+.obanner.o-refer{border-color:color-mix(in srgb,var(--cat-cma) 45%,var(--line));background:color-mix(in srgb,var(--cat-cma) 8%,var(--card));color:var(--cat-cma)}
+/* filed shares the oblig card's green family — the two chips read as a
+   pair (Dan, 2026-07-14: "I really like that pop of green") */
+.obanner.o-file{border-color:rgba(30,90,58,.45);
+background:rgba(30,90,58,.06);color:var(--accent2)}
+.obanner.o-gone{color:var(--muted)}
+.sponsors{color:var(--muted);font-size:.9em;margin:2px 0 14px}
+.voteblock{border:1px solid var(--line);border-radius:12px;background:var(--card);
+padding:14px 16px;margin:0 0 18px}
+.vprior.vstep .vpnames{font-variant-numeric:tabular-nums}
+.voteblock h3{margin:.1em 0 .5em;font-size:.8em;text-transform:uppercase;
+letter-spacing:.07em;color:var(--muted)}
+.vgrid{display:flex;flex-wrap:wrap;gap:12px 14px;margin:0 0 10px;
+padding:0;list-style:none}
+.pn{display:flex;justify-content:space-between;gap:12px;margin:18px 0 6px;
+font-size:.9em}
+/* A returning auditor needs a door too: every path onto /work.html said
+   "claim a screen name", which is the one thing a returning auditor does
+   not want (Dan, 2026-08-27). */
+.areturn{font-size:.94em;color:var(--muted);margin:.6em 0 0}
+.areturn.atop{margin:0 0 1.2em}
+.areturn a{font-weight:600}
+.spoken{margin:34px 0 0;border-top:2px solid var(--line);padding-top:18px}
+.spoken h2{margin:0 0 .3em}
+.spoken .note{color:var(--muted);font-size:.92em;max-width:62ch;
+margin:0 0 16px}
+.spoken-list{list-style:none;padding:0;margin:0;display:flex;
+flex-direction:column;gap:14px}
+.spoken-list li{border-left:3px solid var(--line);padding:2px 0 2px 14px}
+.spoken .sq{margin:0 0 .35em;font-weight:600}
+.spoken .sy,.spoken .sn{margin:0 0 .2em;font-size:.94em}
+.spoken .sn b{color:var(--no,#8c3b2e)}
+.voter{display:flex;flex-direction:column;align-items:center;width:82px;
+text-align:center;gap:4px}
+.voter img,.voter .vinit{width:54px;height:54px;border-radius:50%;
+object-fit:cover;border:3px solid var(--line);display:flex;
+align-items:center;justify-content:center;font-weight:700;
+background:var(--code);color:var(--muted);font-size:1em}
+.voter.v-yes img,.voter.v-yes .vinit{border-color:#2e8b57}
+.voter.v-no img,.voter.v-no .vinit{border-color:#b0304d}
+/* absent/did-not-vote: neutral gray ring only — never gray out a
+   person (dignity rule; portraits always full color) */
+.voter.v-abs img,.voter.v-abs .vinit{border-color:var(--line)}
+/* "present" = recorded strategic abstention (Rule 14) — distinct, not
+   grayed out like absence */
+.voter.v-pres img,.voter.v-pres .vinit{border-color:#c78a1b}
+.voter.v-pres .vn::after{content:" ⊘";color:var(--cat-app)}
+.voter .vn{font-size:.68em;line-height:1.25;color:var(--fg)}
+/* student reps: initials-only by policy (minors — no name, no photo),
+   dashed ring in the vote color = recorded but non-binding */
+.voter.student .vinit{border-style:dashed}
+.voter.student .vn{color:var(--muted)}
+.vcredit{font-size:.66em;color:var(--muted)}
+/* ---- item-page template: fact pills + the three slots ---- */
+.factrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fact{border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;
+background:var(--card);font-size:.95em;line-height:1.45}
+.fact.kind{border-color:rgba(30,90,58,.5);background:rgba(30,90,58,.07);
+color:var(--accent2);font-weight:700;text-transform:uppercase;
+font-size:.78em;letter-spacing:.07em;display:flex;align-items:center}
+.fact b{color:var(--accent2)}
+.slots{margin:22px 0 8px}
+.slot{margin:0 0 26px}
+.slotlab{display:block;font-size:.74em;font-weight:800;
+text-transform:uppercase;letter-spacing:.11em;color:var(--accent2);
+margin:0 0 4px 2px}
+.slotval{border:1.5px solid rgba(30,90,58,.5);border-left:5px solid
+var(--accent2);border-radius:6px 14px 14px 6px;
+background:linear-gradient(90deg,rgba(30,90,58,.12),rgba(30,90,58,.04));
+padding:13px 18px;line-height:1.6;font-size:1.04em;
+box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.slotval b{color:var(--accent2)}
+/* the disposition sentence, separable from the roll call under it */
+.ostmt{display:block}
+/* the What-happened story: every recorded vote and hearing, forward
+   chronological; unanimous procedural votes compact, contested ones
+   full; no sub-section header — it's narrative, not appendix
+   (Dan, 2026-08-06) */
+.vstory{margin:0 0 4px;padding:0 0 2px}
+/* the disposition closes the story: a hairline sets off the final beat */
+.noact{margin:0;color:var(--muted);line-height:1.6}
+.allvotes .vstory~.ostmt{display:block;border-top:1px dashed var(--line);
+padding-top:10px;margin-top:8px}
+/* a closing beat with no roll of its own says so; it never borrows one */
+.allvotes .noroll{display:block;color:var(--muted);font-size:.85em;
+margin:4px 0 2px}
+/* the date anchors every beat (Dan, 2026-08-06) */
+.vdate{font-weight:700;font-variant-numeric:tabular-nums}
+.vprior b{color:var(--fg)}
+/* unanimous rosters fold closed — one click, not a name run */
+details.vfold{margin:2px 0 0}
+details.vfold>summary{cursor:pointer;list-style:none;color:var(--muted);
+font-size:.9em}
+details.vfold>summary::-webkit-details-marker{display:none}
+details.vfold>summary::before{content:'▸ '}
+details.vfold[open]>summary::before{content:'▾ '}
+details.vfold .voteblock.vpriorfull{margin:4px 0 0}
+.vprior{margin:0 0 9px;font-size:.85em;line-height:1.45}
+/* Dan's ruling 2 (3 October 2026): a printed result the arithmetic does
+   not support keeps the Clerk's words and carries this label */
+.cnm{display:block;margin:4px 0 2px;padding-left:9px;border-left:2px solid var(--line);
+font-size:.88em;line-height:1.45;color:var(--fg)}
+.cnm .cnm-l{display:block;font-weight:600;font-size:.92em}
+.itile .cnm{flex-basis:100%;margin-top:6px}
+.vprior.vhear .vpnames a{color:inherit}
+.vprior b{font-weight:600;color:var(--fg)}
+.vprior .vpnames{display:block;color:var(--muted);font-size:.92em}
+/* an amendment is a vote of its own — set off from the beats
+   around it so a failed amendment's roll can never read as the
+   item's own (Dan, audit round 6) */
+.vprior.vamend{border-left:2px solid var(--line);padding-left:9px}
+.vprior.vamend .vpnames{color:var(--fg);opacity:.82}
+.vprior.vamend .amendq{margin:5px 0 3px;padding:0 0 0 10px;
+  border-left:1px solid var(--line);font-size:.95em;
+  line-height:1.5;color:var(--fg)}
+/* no outer quote marks: the clerk's own text usually carries its
+   own, and a second pair around them reads as ours. The credit
+   line under the block says whose words these are. */
+.voteblock.vpriorfull{border:none;background:transparent;padding:4px 0 6px;margin:0}
+.voteblock.vpriorfull .vphead{font-size:.8em;text-transform:none;
+letter-spacing:0;color:var(--fg);font-weight:700}
+/* vote blocks inside the What-happened slot: flat, names under photos */
+.slotval .voteblock{background:transparent;border:none;padding:8px 0 0;margin:0}
+.slotval .fpile{display:flex;flex-wrap:wrap;justify-content:flex-start;
+padding:0;margin:6px 0;gap:6px 8px}
+.slotval .fpile .voter{flex:0 0 62px;max-width:62px;margin:0;
+text-align:center}
+.slotval .fpile .voter img,.slotval .fpile .voter .vinit{margin:0 auto}
+.slotval .fpile .voter .vn{position:static;width:auto;height:auto;
+overflow:visible;display:block;font-size:.62em;line-height:1.2;
+color:var(--muted);margin-top:3px;overflow-wrap:break-word}
+.slotval .vgrid{margin:8px 0 4px;gap:8px 14px}
+.slotval .vgrid .voter{width:86px;text-align:center}
+.slotval .vgrid .voter .vn{display:block;font-size:.62em;line-height:1.2;
+color:var(--muted);margin-top:3px;overflow-wrap:break-word}
+.slotval .voteblock h3{margin:.9em 0 .2em;font-size:.72em;
+text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.slotval .voter.v-abs img{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}
+.slotval .dnv-note{font-size:.82em;margin:.4em 0 0;color:var(--muted)}
+/* ---- the document section: header line + ONE button row ---- */
+.dochd2{display:block;margin-bottom:8px}
+.dochd2>b{font-size:.8em;text-transform:uppercase;letter-spacing:.07em;
+color:var(--muted)}
+.dochd2 .dp{color:var(--muted);font-size:.85em}
+.citynote{font-size:.8em;color:var(--muted);align-self:center;
+line-height:1.4;max-width:34ch}
+.docbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+margin-top:10px}
+/* memo genre: letterhead + To/From/Date/Re + bold-lead bullets */
+.memo{border:1px solid var(--line);border-radius:12px;background:var(--card);
+padding:26px 32px;margin:14px 0;line-height:1.6}
+.lh{border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.lhbig{font-size:1.25em;font-weight:700}
+.lhsmall{color:var(--muted);font-size:.82em;margin-top:4px}
+.memohd{border-collapse:collapse;margin:0 0 14px;font-size:.98em;width:auto;
+display:table}
+.memohd td{padding:2px 0;vertical-align:top;border:none}
+.memohd .fk{color:var(--muted);width:64px;text-transform:uppercase;
+font-size:.78em;letter-spacing:.06em;padding-top:5px}
+.memohd .fv{padding-left:8px}
+.memo ul{margin:.4em 0;padding-left:1.3em}
+.memo li{margin:.35em 0}
+/* council-order genre: the centered order format */
+.ordercard{border:1px solid var(--line);border-radius:12px;
+background:var(--card);padding:26px 32px;margin:14px 0;line-height:1.7}
+.ordhead{text-align:center;margin-bottom:18px}
+.ordhead .oc1{font-weight:700;font-size:1.15em}
+.ordhead .oc2{letter-spacing:.12em;font-size:.85em;margin-top:8px}
+.ordhead2{text-align:center;margin-bottom:14px}
+hr.ordsep{border:none;border-top:1px solid var(--line);margin:14px 0}
+/* curated layers inside the What-happened card (editor-fed, verbatim) */
+.curlayer{margin:14px 0 0;padding:12px 0 0;
+border-top:1px solid rgba(30,90,58,.25)}
+.curlab{font-size:.72em;text-transform:uppercase;letter-spacing:.09em;
+color:var(--muted)}
+.curlayer ul{margin:.5em 0 .4em;padding-left:1.2em}
+.curlayer p{margin:.5em 0 .3em}
+.curattrib{font-size:.88em;display:block;margin-top:2px}
+/* about page: hero image + the trust list */
+.abouthero{margin:22px 0}
+/* the figure's and the h2's margins collapse — this rule, not the
+   figure margin, owns the caption→header gap */
+.abouthero+h2{margin-top:18px}
+.abouthero img{width:100%;max-height:420px;object-fit:cover;
+object-position:center 58%;border-radius:14px;border:1px solid var(--line);
+display:block}
+.abouthero figcaption{color:var(--muted);font-size:.78em;margin-top:6px;
+text-align:right}
+/* about page: the trust list */
+.trust{counter-reset:t;list-style:none;padding:0}
+.trust li{border:1px solid var(--line);border-radius:12px;background:var(--card);
+padding:12px 16px 12px 54px;margin:10px 0;position:relative;line-height:1.6}
+.trust li::before{counter-increment:t;content:counter(t);position:absolute;
+left:14px;top:12px;width:26px;height:26px;border-radius:50%;
+background:rgba(30,90,58,.1);border:2px solid var(--accent2);
+color:var(--accent2);font-weight:800;font-size:.85em;display:flex;
+align-items:center;justify-content:center;font-family:var(--serif)}
+.trust b{color:var(--accent2)}
+/* auditor trust marks on item pages */
+.audrow{margin:2px 0 14px;font-size:.85em;color:var(--muted)}
+.audrow .v{color:var(--accent2);font-weight:700}
+.audrow .h{color:#b0781a;font-weight:700}
+/* auditors program page */
+.astep{display:flex;gap:14px;margin:16px 0;align-items:flex-start}
+.astep .n{flex:0 0 40px;height:40px;border-radius:50%;
+background:rgba(30,90,58,.1);border:2px solid var(--accent2);
+color:var(--accent2);font-weight:800;display:flex;align-items:center;
+justify-content:center;font-size:1.1em;font-family:var(--serif)}
+.astep .b{flex:1}.astep b{color:var(--accent2)}
+.astep .d{color:var(--muted);font-size:.92em;margin-top:2px}
+.lifecycle{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;
+margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lifecycle>div{flex:1 1 150px;min-width:150px;padding:12px 14px;
+background:var(--card);border-right:1px solid var(--line)}
+.lifecycle>div:last-child{border-right:none}
+.lifecycle .lc-v{background:rgba(30,90,58,.1)}
+.lifecycle .lc-s{background:rgba(199,138,27,.1)}
+.lifecycle .ld{color:var(--muted);font-size:.8em;display:block;margin-top:3px}
+/* the work portal: one door, one thing at a time */
+/* Listening work is watch-and-type, so the video and the form share the
+   screen. Below 900px they stack, video first — a phone cannot do side
+   by side and the video is what you came for. */
+.lsplit{margin:0 0 14px}
+.lvid{width:100%;aspect-ratio:16/10;border:1px solid var(--line);
+border-radius:10px;background:#000;display:block}
+.lnote{font-size:.85em;margin:6px 0 0}
+@media (min-width:900px){
+  .wcard:has(.lsplit){display:grid;grid-template-columns:1.15fr .85fr;
+  gap:0 26px;align-items:start}
+  .wcard:has(.lsplit) .lsplit{grid-row:1 / span 20;grid-column:1;
+  position:sticky;top:16px;margin:0}
+  .wcard:has(.lsplit) .lvid{aspect-ratio:16/9}
+  .wcard:has(.lsplit) > *:not(.lsplit){grid-column:2}
+}
+.wsigned{display:flex;align-items:center;justify-content:space-between;
+gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:10px 16px;
+border:1px solid var(--accent2);border-radius:10px;
+background:rgba(30,90,58,.08);font-size:.94em}
+.wsigned b{font-family:var(--serif);font-size:1.06em}
+.wsignout{font:inherit;font-size:.9em;color:var(--muted);background:none;
+border:1px solid var(--line);border-radius:8px;padding:5px 12px;
+cursor:pointer}
+.wsignout:hover{border-color:var(--accent2);color:var(--fg)}
+.wh1{margin-bottom:6px}
+.wcard{border:1px solid var(--line);border-radius:14px;background:var(--card);
+padding:18px 20px;margin:16px 0;display:flex;flex-direction:column;gap:10px}
+.wcard h2{margin:0;font-size:1.25em;line-height:1.35}
+.weyebrow{font-size:.72em;text-transform:uppercase;letter-spacing:.09em;
+color:var(--accent2);font-weight:700;margin:0}
+.wdim{color:var(--muted);font-size:.9em;margin:0}
+.wfoot{margin-top:2px}
+.wsrc{margin:0;font-size:.95em}
+.wlink{font-weight:600}
+.wcard input[type=text],.wcard input[type=password],.wcard input[type=email],
+.wcard select,.wcard textarea{width:100%;
+padding:9px 12px;border:1px solid var(--ui-border);border-radius:2px;
+background:var(--bg);color:var(--fg);font:inherit;font-size:.95em}
+.wcard textarea{min-height:110px;resize:vertical;line-height:1.5}
+.wbtn{align-self:flex-start;padding:10px 18px;border-radius:2px;
+border:1px solid var(--accent2);background:var(--accent2);color:var(--bg);
+font:inherit;font-weight:700;cursor:pointer}
+.wbtn:disabled{opacity:.55;cursor:default}
+.wskip{background:none;border:0;color:var(--muted);font:inherit;
+text-decoration:underline;cursor:pointer;padding:10px 4px}
+.wact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wpick{display:flex;flex-direction:column;gap:8px}
+.wpick .wbtn{align-self:stretch;text-align:left;border-radius:2px;
+background:var(--bg);color:var(--fg);border:1px solid var(--ui-border);
+font-weight:700;display:flex;flex-direction:column;gap:3px}
+.wpick .wbtn span{font-weight:400;font-size:.86em;color:var(--muted)}
+.wnote{border:1px dashed var(--cat-app);border-left:4px solid var(--cat-app);
+border-radius:0;padding:12px 16px;background:var(--card);margin:14px 0}
+.wthresh{border-left:4px solid var(--accent2);background:rgba(30,90,58,.08);
+border-radius:0;padding:10px 14px;line-height:1.55}
+.werr{color:var(--accent);font-size:.9em;margin:6px 0 0}
+/* The claim/sign-in block. `hidden` needs the explicit rule because the
+   card is a flex column and `display:flex` on a child would otherwise
+   win over the attribute's default `display:none`. */
+#newbits{display:flex;flex-direction:column;gap:10px}
+#newbits[hidden]{display:none}
+.wmode{background:none;border:0;color:var(--accent2);font:inherit;
+font-size:.9em;text-decoration:underline;cursor:pointer;padding:2px 0;
+align-self:flex-start}
+/* volunteer tracks 2+3: the queues and the three-way doorway */
+.tracks{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.tracks .tk{flex:1 1 240px;border:1px solid var(--line);border-radius:12px;
+background:var(--card);padding:14px 16px;display:flex;flex-direction:column;
+gap:6px}
+.tracks .tk b{color:var(--accent2);font-size:1.02em}
+.tracks .td{color:var(--muted);font-size:.9em;line-height:1.5;flex:1}
+.tracks .tk a{font-size:.92em;font-weight:600}
+.qlist{display:flex;flex-direction:column;gap:0;margin:16px 0;
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qrow{padding:11px 15px;border-bottom:1px solid var(--line);
+background:var(--card)}
+.qrow:last-child{border-bottom:none}
+.qt{font-weight:600;line-height:1.4}
+.qd{color:var(--muted);font-size:.88em;margin-top:3px;line-height:1.5}
+.qm{color:var(--muted);font-size:.82em;margin-top:4px}
+.qgo{font-weight:600}
+.txnote{border-left:4px solid var(--accent2);background:rgba(30,90,58,.06);
+border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;font-size:.9em;
+line-height:1.6}
+.qhalf{display:inline-block;font-size:.72em;font-weight:600;
+text-transform:uppercase;letter-spacing:.05em;color:var(--cat-app);
+border:1px solid var(--cat-app);border-radius:2px;padding:1px 8px;
+margin-left:6px;vertical-align:middle}
+.covenant{border-left:4px solid var(--accent2);background:rgba(30,90,58,.06);
+border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;line-height:1.6}
+/* amendment-markup + table-stop honesty cards */
+.marknote{border:1px dashed #c78a1b;border-left:4px solid #c78a1b;
+border-radius:8px;padding:6px 12px;margin:8px 0;font-size:.88em;
+color:var(--muted)}
+.stopcard{border:1px dashed var(--line);border-radius:10px;
+padding:10px 16px;margin:12px 0;color:var(--muted)}
+
+/* ---- phones (Dan, 2026-07-25: "not mobile optimized") ------------
+   Nothing overflows at 375px; what was wrong was density. The header
+   ate a fifth of the viewport, the faces sat two-across where three
+   fit, and a meeting's composition line truncated to one ellipsis. */
+@media(max-width:640px){
+header{padding:9px 12px;gap:4px 8px}
+header a.site,header.h2 .site2{font-size:.92em}
+header.h2 .site2 .t{letter-spacing:.2em;margin-right:5px}
+/* the wide tracking on the uppercase nav was what pushed it to three
+   lines; at .03em the six links fit in two */
+header nav a,header.h2 nav a{font-size:.72em;letter-spacing:.03em;
+margin-right:9px;margin-left:0}
+main{padding:18px 14px 60px}
+h1{font-size:1.32em}
+h2{font-size:1.08em;margin:1.35em 0 .45em}
+.lead{font-size:1em}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));
+gap:16px 8px}
+.member{width:auto}
+/* one portrait size for everyone here too — the presiding row is set
+   apart by sitting above and centred, never by being bigger */
+.member img,.member .minit{width:64px;height:64px;font-size:1.15em}
+.member .mn{font-size:.82em}
+.mrow{gap:10px;padding:9px 12px;border-radius:10px}
+.mrow .cal{flex:0 0 40px;padding-right:9px}
+.mrow .cal .dd{font-size:1.3em}
+/* let the composition line wrap to two lines instead of vanishing */
+.mrow .mc{white-space:normal;text-overflow:clip;display:-webkit-box;
+-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.8em;line-height:1.4}
+.pn{flex-direction:column;gap:8px}
+.pn a{display:block}
+/* a long-labelled pill button must wrap rather than push the page wide */
+.pdf{white-space:normal}
+.statband{grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.stat{padding:11px 10px}
+.stat .n{font-size:1.6em}
+.feat{grid-template-columns:1fr}
+.bchips a{padding:10px 16px;font-size:.98em;gap:11px}
+.bchips.portal{gap:8px}
+.bchips.portal a{padding:10px 11px;font-size:.86em;gap:8px;border-radius:12px}
+.bchips.portal svg{width:19px;height:19px}
+.bchips .csub{font-size:.74em}
+.member .mv{font-size:.68em}
+.rost .rr{flex:0 0 100%}
+.rost .rnote{margin-left:0}
+table{font-size:.86em}
+/* 25 year chips wrapped to eight rows and pushed the first meeting off
+   the screen; one swipeable line instead, scrolling inside itself */
+.yrail{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;
+-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.yrail::-webkit-scrollbar{display:none}
+.yrail a{flex:none;padding:4px 11px}
+.mfind input{flex:1 1 100%}
+}
+/* front page on a phone: the three cards stack (Dan, 2026-11-14), with
+   a smaller decorator so the three together stay short */
+@media(max-width:540px){
+.cards3{grid-template-columns:1fr;gap:12px}
+.cards3 a{padding:0}
+.cards3 a.hasph{padding:0 0 6px}
+.cards3 .ph{aspect-ratio:16/9;margin-bottom:10px}
+.cards3 .deco{width:96px;height:96px}
+.cards3 .bt{margin-top:6px}
+.cards3 .n{margin-top:4px}
+.mast{padding:22px 16px 0}
+.mast h1.didot{font-size:1.95em;letter-spacing:.04em}
+.mast .the span{font-size:.8em;letter-spacing:.3em}
+.mast .dateline{font-size:.72em;letter-spacing:.1em}
+.homesearch.big input{padding:13px 12px 13px 38px}
+.homesearch.big .sicon{left:12px}
+.homesearch.big button{padding:0 14px}
+/* not in the settled preview (it was reviewed at desktop): the folio
+   bar's three cells overflow a 375px screen at .82em Wide caps, so the
+   phone keeps the same bar, smaller — still one line, still edge to
+   edge */
+.mast .statbar{font-size:.56em;letter-spacing:.06em;gap:8px;padding:8px 0 7px}
+}
+@media(max-width:360px){
+h1{font-size:1.22em}
+.members{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.member img,.member .minit{width:58px;height:58px}
+.bchips.portal{grid-template-columns:1fr}
+}
+
+.bstat{display:inline-block;font-size:.72rem;letter-spacing:.06em;
+ text-transform:uppercase;font-weight:700;padding:.18em .55em;border-radius:2px;
+ vertical-align:middle}
+.bstat.ok{background:#e7efe8;color:#245C36}
+.bstat.warn{background:#fdf3e3;color:#7a5008}
+.bstat.gap{background:#f7ebe2;color:#8f3e12}
+@media(prefers-color-scheme:dark){
+.bstat.ok{background:#1b2d22;color:#7fc9a2}
+.bstat.warn{background:#2d2515;color:#f0c46c}
+.bstat.gap{background:#321e17;color:#f2a07b}
+}
+.evidence{border-left:4px solid var(--line);padding:.7em 1em;margin:1.2em 0;
+ background:var(--card)}
+.evidence.warn{border-left-color:var(--cat-app)}
+.evidence.gap{border-left-color:var(--accent)}
+.evidence p{margin:.3em 0}
+.apptbl td{padding:.35em .7em .35em 0;font-size:.9rem}
+.seatline{margin:.4em 0 .8em}
+.seatline.gap{color:var(--accent);font-weight:600}
+.member .mv{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.member .mv.dim{color:var(--muted);font-style:italic}
+.member .texp{color:var(--cat-app);font-style:italic}
+.blist{list-style:none;padding:0;margin:1.2em 0;display:grid;gap:1px;
+ background:var(--line);border:1px solid var(--line)}
+.blist li{background:var(--card);padding:.6em .8em;display:flex;flex-wrap:wrap;
+ gap:.5em;align-items:baseline}
+.blist a{font-weight:600;flex:1 1 18em}
+
+/* the City Hall masthead, style A (Dan, 2026-11-14: "I LOVE style A.
+   Let's do it on cambridge record."). Ported from the settled preview
+   (spline-scratch-demo, scratch/city-hall-photos-2026-11-14,
+   public/cambridge-home/a.html): the nameplate in cream over Ario Barzan's
+   sunset photo with a dark fade, bottom-left, the credit line under it.
+   It replaces the skyline strip (King of Hearts) of 2026-08-04. This time
+   the credit shows under the photo with its links, by Dan's brief of
+   2026-11-14, which supersedes the 2026-08-04 "breaks the vibe" ruling;
+   the About page carries the full credit and the changes made, for the
+   share-alike terms. Two crops of one photo: the wide band (>=900px) is
+   cut so that, at object-position 50% 34%, every desktop width frames
+   exactly what the full portrait framed in the preview. Appended after
+   every other rule so it wins ties the way the preview's inline style
+   did. */
+.phero{position:relative;width:100%;height:460px;overflow:hidden;background:#0c0e11;display:flex;margin:0 auto;max-width:1280px}
+.phero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.phero .fade{position:absolute;inset:0}
+.phero .t{position:relative;margin:0;text-align:left;padding:34px 44px;max-width:860px}
+.phero .the{margin:0 0 4px;max-width:none;justify-content:flex-start}
+.phero .the::before{display:none}
+.phero .the::after{display:none}
+.phero h1.didot{text-align:left}
+.phero .dateline{margin:.7em 0 0}
+.phero .dl{white-space:nowrap}
+.phero .dateline b{font-weight:700}
+.phero.a .t{width:100%;max-width:none;box-sizing:border-box;padding-bottom:12px}
+.phero h1.didot{max-width:772px}
+.phero .dateline.pstats{margin:.45em 0 0}
+.phero .pfoot{margin-top:20px;padding-top:8px;border-top:1px solid rgba(250,249,246,.32);text-align:right}
+.phcred{margin:10px 4px 0;font-size:.62em;line-height:1.5;color:var(--muted)}
+.phcred a{color:inherit}
+.homeupd{margin:9px 0 0;text-align:right;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* the home footer (printed-record round): set left in the page's column,
+   links separated by space, not dots, underlined in the text color */
+.homebody footer{text-align:left;margin-top:44px;padding:16px 20px 30px}
+.homebody footer .frow{max-width:820px;margin:4px auto}
+.homebody footer .flinks{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:10px}
+.homebody footer a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;
+text-decoration-thickness:1px;text-decoration-color:var(--muted)}
+.homebody footer a:hover{text-decoration-color:var(--fg)}
+.homebody a:focus-visible{outline-color:var(--fg)}
+.pcredit{margin:0;font-size:max(11px,.58em);line-height:1.3;letter-spacing:.02em;text-transform:none;color:rgba(250,249,246,.86);white-space:nowrap}
+.pcredit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(250,249,246,.45);text-underline-offset:2px}
+.pcredit a:hover{color:#fff}
+.phero.a{align-items:flex-end}
+.phero.a .fade{background:linear-gradient(to top,rgba(12,14,17,.94) 0%,rgba(12,14,17,.82) 45%,rgba(12,14,17,.45) 80%,rgba(12,14,17,.1) 100%)}
+.phero.a .t{color:#faf9f6}
+.phero.a h1.didot{color:#faf9f6}
+.phero.a .the span,.phero.a .dateline{color:#faf9f6}
+@media(max-width:899px){.phero{height:400px}}
+@media(max-width:560px){
+.phero{height:380px}
+.phero .t{padding:20px 18px}
+.phero.a .t{padding-bottom:10px}
+.phero .pfoot{margin-top:14px}
+.phero h1.didot{font-size:2.15em;letter-spacing:.04em}
+.phero .the span{font-size:.8em;letter-spacing:.3em}
+.phero .dateline{font-size:.72em;letter-spacing:.1em}
+}
+/* phone width (2026-11-14): the two auditor doors asked for two 230px
+   columns as their smallest size, and the home page's flex column sized
+   main to fit them, so the page laid out 550px wide on a 390px phone.
+   min(230px,100%) lets the doors stack instead. */
+.homebody .vstrip .vdoors{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+
+/* Harmonized broadsheet theme & layouts (ported from Experiment 1) */
+.phero-sub{position:relative;width:100%;min-height:92px;overflow:hidden;background:#0c0e11;display:block;border-bottom:none;padding:0}
+.phero-sub .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.phero-sub .fade{position:absolute;inset:0;background:linear-gradient(to right,rgba(24,20,17,.78) 0%,rgba(24,20,17,.52) 55%,rgba(24,20,17,.74) 100%)}
+.phero-sub-inner{position:relative;max-width:1160px;min-height:92px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+.sub-brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;font-family:'VTC Du Bois Narrow',Didot,var(--serif);font-weight:400;font-size:1.35em;line-height:1.05;letter-spacing:.06em;text-transform:uppercase;color:#faf9f6}
+.sub-brand-the{font-family:'VTC Du Bois Narrow',Didot,var(--serif);font-size:.46em;letter-spacing:.36em;text-transform:uppercase;color:rgba(250,249,246,.82)}
+.sub-nav{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.sub-nav a{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.76em;font-weight:600;color:rgba(250,249,246,.86);text-decoration:none;padding:4px 0;margin:0;border-bottom:2px solid transparent}
+.sub-nav a:hover{color:#faf9f6;border-bottom-color:rgba(250,249,246,.65)}
+
+.homebody main{max-width:1120px;width:100%;justify-content:flex-start;padding-top:20px}
+.homebody footer .frow{max-width:1120px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:34px;align-items:start;margin-top:8px}
+.home-main{min-width:0}
+.home-rail{border-top:2px solid var(--fg);padding-top:14px;min-width:0}
+.rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.rail-kicker{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.66em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rail-link{font-size:.74em;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.rail-roster{display:flex;flex-direction:column}
+.rail-member{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.rail-member:last-child{border-bottom:0}
+.rail-member:hover .rm-name{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.rail-member img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex-shrink:0;border:1px solid var(--line);background:var(--code)}
+.rail-member .minit-sm{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--code);border:1px solid var(--line);font-size:.68em;font-weight:700;color:var(--muted);flex-shrink:0}
+.rm-body{min-width:0;flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rm-name{font-size:.82em;font-weight:600;color:var(--fg)}
+.rm-role{font-size:.68em;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.rm-role.lead{color:var(--accent);font-weight:700}
+.rail-links{margin-top:16px;padding-top:12px;border-top:2px solid var(--fg);display:flex;flex-direction:column;gap:6px}
+.rail-links a{font-size:.8em;color:var(--fg);text-decoration:none;padding:3px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.rail-links a:last-child{border-bottom:0}
+.rail-links a:hover{color:var(--accent)}
+
+main:has(.boards-lead),main:has(.board-layout){max-width:1100px}
+.boards-lead{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:end;border-bottom:1px solid var(--line);padding:0 0 22px;margin:0 0 24px}
+.boards-finder{width:100%;height:42px;border:1px solid var(--line);border-color:color-mix(in srgb,var(--fg) 22%,transparent);background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.86em;padding:8px 13px;border-radius:2px}
+.boards-finder:focus{border-color:var(--fg);outline:none}
+.boards-lead-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.76em;color:var(--muted);margin-top:8px}
+.boards-lead-fig{margin:0}
+.boards-lead-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:4px;border:1px solid var(--line)}
+.boards-lead-fig figcaption{font-size:.7em;color:var(--muted);margin-top:5px}
+.topic-index-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-bottom:24px}
+.topic-index-col{border-top:2px solid var(--fg);padding-top:10px;min-width:0}
+.topic-index-head{font-family:Charter,Georgia,serif;font-weight:700;font-size:.98em;margin:0 0 8px;border-bottom:0;padding-bottom:0}
+.topic-index-item{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.84em;text-decoration:none;color:var(--fg)}
+.topic-index-item:hover .tname{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.topic-item-meta{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.74em;color:var(--muted);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+
+.board-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start;margin-top:8px}
+.board-main{min-width:0}
+.board-rail{min-width:0;border-top:2px solid var(--fg);padding-top:12px}
+.board-rail h2:first-child{margin-top:0}
+.board-rail .members,.board-rail .members.presiding{display:flex;flex-direction:column;gap:0;margin:0;align-items:stretch}
+.board-rail .members.presiding+.members{margin-top:0}
+.board-rail .member{width:100%;text-align:left;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.board-rail .member .minit{display:none}
+.board-rail .member img{width:34px;height:34px;flex:none}
+.board-rail .member .mn{font-size:.84em;flex:1 1 auto}
+.board-rail .member .mr{font-size:.66em;flex:0 0 auto}
+.board-rail .member .mv{flex:0 0 100%;font-size:.7em;margin-top:1px}
+.board-rail .members+.msrc{text-align:left}
+
+.board-cases-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:1.2em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+.board-cases-head h2{margin:0;border:0;padding:0}
+.board-case-filter{width:100%;height:38px;border:1px solid var(--line);border-color:color-mix(in srgb,var(--fg) 22%,transparent);background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.82em;padding:6px 12px;margin:6px 0 10px;border-radius:2px}
+.board-case-filter:focus{border-color:var(--fg);outline:none}
+.case-row{padding:11px 0;border-bottom:1px solid var(--line)}
+.case-row:last-child{border-bottom:0}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.case-chip{display:inline-flex;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:2px;padding:2px 7px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72em;font-weight:600;color:var(--fg)}
+.case-mtg-link{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.74em;font-weight:600;color:var(--accent);text-decoration:none}
+.case-mtg-link:hover{text-decoration:underline;text-underline-offset:2px}
+.case-title{font-family:Charter,Georgia,serif;font-weight:700;font-size:.92em;line-height:1.35;color:var(--fg);margin:0}
+
+.year-index-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:.84em}
+.year-index-row:last-child{border-bottom:0}
+.year-index-yr{font-family:Charter,Georgia,serif;font-weight:700;font-size:.96em;color:var(--fg)}
+.year-index-yr span{display:block;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-weight:400;font-size:.72em;color:var(--muted)}
+.year-index-links{line-height:1.65;color:var(--muted)}
+.year-index-links a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.year-index-links a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.year-index-links .cxltag{margin-left:3px}
+.board-show-more{border:1px solid var(--line);background:var(--card);color:var(--accent);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.78em;font-weight:600;padding:7px 13px;cursor:pointer;margin-top:10px;border-radius:2px}
+.board-show-more:hover{border-color:var(--accent)}
+
+@media(max-width:920px){
+.home-grid,.board-layout{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:760px){
+.phero-sub{min-height:auto}
+.phero-sub-inner{min-height:auto;padding:12px 18px}
+.boards-lead,.topic-index-grid{grid-template-columns:1fr;gap:18px}
+.year-index-row{grid-template-columns:1fr;gap:4px}
+}
+
+/* Harmonized homepage full-bleed 330px hero & editorial strip */
+.homebody .phero{max-width:none;width:100%;height:330px;margin:0}
+.homebody .phero.a .t{max-width:1120px;margin:0 auto;padding:22px 20px 14px}
+.homebody .phero h1.didot{font-family:'VTC Du Bois Narrow',Didot,var(--serif);font-size:3.25em;line-height:1.02;max-width:none;letter-spacing:.06em}
+.homebody .phero .the span{font-family:'VTC Du Bois Narrow',Didot,var(--serif)}
+.homebody .phero .pfoot{margin-top:12px}
+.editorial-strip{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:center;padding:0 0 18px;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.strip-left{display:flex;flex-direction:column;gap:6px;min-width:0}
+.strip-search{display:flex;align-items:stretch;height:42px}
+.strip-search input{flex:1;min-width:0;border:1px solid var(--line);border-color:color-mix(in srgb,var(--fg) 22%,transparent);border-right:0;background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.86em;padding:8px 13px;border-radius:0;outline:none}
+.strip-search input:focus{border-color:var(--fg)}
+.strip-search button{border:1px solid var(--fg);background:var(--fg);color:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.66em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0 18px;border-radius:0;cursor:pointer}
+.strip-search button:hover{background:var(--accent);border-color:var(--accent);color:#faf8f4}
+.strip-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.66em;color:var(--muted)}
+.strip-adv{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.editorial-strip .mondaystrip{margin:0;padding:11px 14px;border-left:3px solid var(--accent);border-radius:0}
+.homebody .cards3{margin:0 0 26px}
+@media(max-width:860px){
+.editorial-strip{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:640px){
+.homebody .phero{height:290px}
+.homebody .phero h1.didot{font-size:2.1em}
+}
+
+/* Harmonized homepage strip, docket, auditor cards & footer */
+.strip-next{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card);text-decoration:none;color:var(--fg);transition:background .14s}
+.strip-next:hover{background:color-mix(in srgb,var(--accent) 4%,var(--card))}
+.strip-next:hover .strip-next-title{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.strip-next-kicker{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.66em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.strip-next-title{font-family:Charter,Georgia,serif;font-weight:700;font-size:.88em;color:var(--fg);line-height:1.3}
+.strip-next-teaser{font-size:.76em;color:var(--muted);line-height:1.35;margin-top:2px}
+.strip-next-arrow{font-size:.76em;font-weight:700;color:var(--accent);white-space:nowrap}
+.strip-try{color:var(--muted)}
+.strip-try a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.strip-try a:hover{color:var(--accent)}
+
+.homebody .latest .sechead,.homebody .vstrip .vh{border-top:2px solid var(--fg);border-bottom:0;margin:26px 0 8px;padding:12px 0 6px;font:700 1.05em/1.25 Charter,'Iowan Old Style',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--fg)}
+.homebody .latest .docket{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.homebody .latest li a{padding:10px 0;font-size:.86em}
+.homebody .latest li a:hover b{color:var(--accent)}
+.homebody .vstrip .vdoors{gap:12px;margin-top:14px}
+.homebody .vstrip .vdoor{border:1px solid var(--line);background:var(--card);padding:13px 15px;border-radius:2px;transition:border-color .14s,background .14s}
+.homebody .vstrip .vdoor.vprimary{border-left:3px solid var(--accent)}
+.homebody .vstrip .vdoor:hover{border-color:var(--fg);background:color-mix(in srgb,var(--fg) 3%,var(--card))}
+.homebody footer,body>footer{border-top:2px solid var(--fg);margin-top:44px;padding:18px 20px 32px;font-size:.82em;color:var(--muted)}
+.frow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;color:var(--fg);font-weight:500;margin-bottom:4px}
+.footer-corrections{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* Harmonized City Council & School Committee Hubs */
+main:has(.council-feature),main:has(.search-layout){max-width:1100px}
+.council-search{display:flex;align-items:stretch;height:40px;max-width:680px;margin:12px 0 6px}
+.council-search input{flex:1;min-width:0;border:1px solid var(--line);border-color:color-mix(in srgb,var(--fg) 22%,transparent);border-right:0;background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.86em;padding:8px 13px;border-radius:0;outline:none}
+.council-search input:focus{border-color:var(--fg)}
+.council-search button{border:1px solid var(--fg);background:var(--fg);color:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.66em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0 18px;border-radius:0;cursor:pointer}
+.council-search button:hover{background:var(--accent);border-color:var(--accent);color:#faf8f4}
+.council-search-sub{font-size:.76em;color:var(--muted);margin-bottom:4px}
+.council-search-sub a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+.council-feature{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:18px 0 28px}
+.council-feature-fig{margin:0}
+.council-feature-fig img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 42%;display:block;border-radius:4px;border:1px solid var(--line);background:#111}
+.council-feature-cap{font-size:.72em;color:var(--muted);margin-top:6px;line-height:1.4}
+.council-portal{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:stretch}
+.portal-tile{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--fg);padding:14px 16px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);transition:background .14s,border-color .14s}
+.portal-tile:hover{background:color-mix(in srgb,var(--accent) 4%,var(--card));border-top-color:var(--accent)}
+.portal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.portal-head svg{width:26px;height:26px;color:var(--accent);flex-shrink:0}
+.portal-stat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--code);padding:3px 7px;border-radius:2px;white-space:nowrap}
+.portal-title{display:block;font-family:Charter,Georgia,serif;font-weight:700;font-size:1.05em;line-height:1.25;color:var(--fg);margin-bottom:2px}
+.portal-tile:hover .portal-title{color:var(--accent)}
+.portal-sub{display:block;font-size:.8em;color:var(--muted);line-height:1.38}
+.portal-cta{font-size:.75em;font-weight:700;color:var(--accent)}
+
+.hub-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:34px;align-items:start;margin-top:6px}
+.hub-main{min-width:0}
+.hub-rail{min-width:0;border-top:2px solid var(--fg);padding-top:12px}
+.hub-rail h2:first-child{margin-top:0}
+.hub-rail .members,.hub-rail .members.presiding{display:flex;flex-direction:column;gap:0;margin:0;align-items:stretch}
+.hub-rail .members.presiding+.members{margin-top:0}
+.hub-rail .member{width:100%;text-align:left;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hub-rail .member img,.hub-rail .member .minit{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover;object-position:50% 18%}
+.hub-rail .member .mn{font-size:.84em;font-weight:600;flex:1 1 auto;margin:0}
+.hub-rail .member .mr{font-size:.66em;text-transform:uppercase;letter-spacing:.05em;flex:0 0 auto}
+.hub-rail .member .mv{flex:0 0 100%;font-size:.7em;color:var(--muted);margin-top:1px;padding-left:44px}
+.hub-rail .members+.msrc{text-align:left;font-size:.74em;margin-top:10px}
+.hub-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--fg);padding-top:10px;margin:24px 0 10px}
+.hub-sec-head:first-child{margin-top:0}
+.hub-sec-head h2{margin:0;border:0;padding:0;font-family:Charter,Georgia,serif;font-weight:700;font-size:1.18em}
+.hub-sec-head a{font-size:.78em;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.hub-sec-meta{font-size:.78em;color:var(--muted);font-weight:500}
+.hub-meetings{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+.hub-mtg-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.hub-mtg-row:last-child{border-bottom:0}
+.hub-mtg-row:hover .hm-title{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.hm-date{font-family:Charter,Georgia,serif;font-weight:700;font-size:.92em;color:var(--fg)}
+.hm-title{font-size:.84em;color:var(--muted);margin-top:2px}
+.hm-right{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:.78em;color:var(--muted)}
+.hm-pill{background:var(--code);border:1px solid var(--line);padding:2px 8px;border-radius:2px;font-variant-numeric:tabular-nums}
+.comm-pinned{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.comm-pinned-card{display:block;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 14px;text-decoration:none;color:var(--fg)}
+.comm-pinned-card:hover .comm-name{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.comm-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid var(--line)}
+.comm-item{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.comm-item:hover .comm-name{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.comm-name{font-size:.86em;font-weight:600;color:var(--fg);line-height:1.35}
+.comm-desc{font-size:.76em;color:var(--muted);line-height:1.4;margin-top:2px}
+
+/* Harmonized 2-column Faceted Search Page */
+.search-bar-lg{display:flex;align-items:stretch;height:44px;margin:14px 0 20px}
+.search-bar-lg input{flex:1;min-width:0;border:1px solid var(--line);border-color:color-mix(in srgb,var(--fg) 22%,transparent);border-right:0;background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.92em;padding:9px 14px;border-radius:0;outline:none}
+.search-bar-lg input:focus{border-color:var(--fg)}
+.search-bar-lg button{border:1px solid var(--fg);background:var(--fg);color:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:0 22px;border-radius:0;cursor:pointer}
+.search-bar-lg button:hover{background:var(--accent);border-color:var(--accent);color:#faf8f4}
+.search-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;align-items:start}
+.filter-rail{border-top:2px solid var(--fg);padding-top:12px;display:flex;flex-direction:column;gap:14px}
+.filter-rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.filter-rail-head h2{margin:0;border:0;padding:0;font-size:1.05em}
+.filter-group{border-bottom:1px solid var(--line);padding-bottom:12px}
+.filter-group:last-child{border-bottom:0}
+.filter-group-title{font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);margin-bottom:8px}
+.filter-rail .chips{display:flex;flex-direction:column;gap:5px;margin:0}
+.filter-rail .chips a{display:block;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 10px;border-radius:2px;font-size:.8em;text-decoration:none;margin:0}
+.filter-rail .chips a:hover{border-color:var(--fg)}
+.filter-rail .chips a.on{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:600}
+.quick-topics{display:flex;flex-wrap:wrap;gap:6px}
+.topic-pill{border:1px solid var(--line);background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.76em;padding:4px 9px;border-radius:2px;cursor:pointer}
+.topic-pill:hover{border-color:var(--accent);color:var(--accent)}
+.search-results-col{min-width:0;border-top:2px solid var(--fg);padding-top:12px}
+.archive-welcome{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+.archive-plate{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--fg);padding:16px 18px}
+.archive-plate-title{font-family:Charter,Georgia,serif;font-weight:700;font-size:1.05em;line-height:1.3;margin:0 0 6px;color:var(--fg)}
+.archive-plate-desc{font-size:.84em;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.archive-plate-links{display:flex;flex-wrap:wrap;gap:12px;font-size:.82em;font-weight:600}
+.archive-plate-links a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+@media(max-width:920px){
+.council-feature,.hub-layout,.search-layout{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:680px){
+.council-portal,.comm-pinned,.comm-grid,.archive-welcome{grid-template-columns:1fr}
+}
+
+/* Comprehensive Broadsheet theme for meeting, item, roster, archive & subpage footers */
+main:has(.secband),main:has(.slots),main:has(.featcard),main:has(.yrail),main:has(.rfold),main:has(.cardgrid),main:has(.issue-list){max-width:1060px}
+body>footer{text-align:left}
+body>footer .frow{max-width:1060px;margin:4px auto}
+body>footer .flinks{display:block;line-height:1.9;margin-top:8px}
+body>footer .flinks>a,body>footer .flinks>span{margin-right:16px}
+body>footer a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--muted)}
+body>footer a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.78em;margin:0 0 14px;color:var(--muted)}
+.crumb a{background:var(--code);color:var(--accent);font-weight:600;padding:3px 9px;border-radius:2px;text-decoration:none}
+.crumb a:hover{background:color-mix(in srgb,var(--fg) 10%,var(--code))}
+.hub-rail .member .mn,.board-rail .member .mn{display:block;min-height:0;justify-content:flex-start;text-align:left}
+.pdf{border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:600;padding:5px 11px;font-size:.82em;text-decoration:none}
+.pdf:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 4%,var(--card))}
+.recnote{background:var(--code);border:0;border-left:3px solid var(--muted);border-radius:0;padding:13px 16px;font-size:.88em;line-height:1.5}
+
+/* Meeting pages */
+.secband{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 22px;padding:0;border:0;background:none}
+.secband a{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:2px;padding:6px 12px;font-size:.8em;font-weight:500;text-decoration:none}
+.secband a:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.secband a b{color:var(--accent)}
+.secband a:hover b{color:var(--bg)}
+details.sfold{border:0;border-top:2px solid var(--fg);padding-top:10px;margin:24px 0 0;border-radius:0;background:none}
+details.sfold>summary{padding:0 0 8px;border:0;background:none}
+details.sfold>summary h2{display:inline;margin:0;border:0;padding:0;font-family:Charter,Georgia,serif;font-weight:700;font-size:1.18em}
+ul.igrid{display:block;padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+li.itile{display:block;border:0;border-left:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0;margin:0;box-shadow:none}
+li.itile:hover{background:color-mix(in srgb,var(--fg) 2%,transparent)}
+li.itile .chiprow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+li.itile .chip{border-radius:2px;padding:2px 8px;font-size:.76em;font-weight:600}
+li.itile .obadge{border-radius:2px;font-size:.75em;font-weight:600;padding:2px 8px}
+li.itile .hl{display:block;font-family:Charter,Georgia,serif;font-weight:700;font-size:.98em;line-height:1.38;color:var(--fg);margin:2px 0 4px}
+li.itile .by{display:block;font-size:.8em;color:var(--muted);margin-bottom:4px}
+li.itile .tfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:.78em}
+.featcard{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0;background:var(--card);padding:18px 20px;box-shadow:none}
+
+/* Agenda item pages */
+.slots{display:flex;flex-direction:column;gap:20px;margin:18px 0 24px}
+.slot{border:0;border-top:2px solid var(--fg);border-radius:0;background:transparent;padding:12px 0 4px;margin:0;box-shadow:none}
+.slotlab{display:block;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.slotval{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0;background:var(--card);padding:14px 18px;box-shadow:none}
+.slotval b{color:var(--fg)}
+.slotval .voteblock{border:1px solid var(--line);background:var(--bg);border-radius:0;padding:12px 14px;margin-top:10px}
+.slotval .vgrid{display:flex;flex-wrap:wrap;gap:6px 10px;padding:0;margin:8px 0 4px;list-style:none}
+.slotval .vgrid .voter{width:auto;display:inline-flex;flex-direction:row;align-items:center;text-align:left;gap:7px;padding:4px 10px 4px 5px;border-radius:2px;border:1px solid var(--line);background:var(--card);font-size:.82em;margin:0}
+.slotval .vgrid .voter.v-yes{background:color-mix(in srgb,var(--accent2) 7%,var(--card));border-color:color-mix(in srgb,var(--accent2) 28%,var(--line))}
+.slotval .vgrid .voter.v-no{background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+.slotval .vgrid .voter img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 18%;margin:0;flex:none}
+.slotval .vgrid .voter .vn{display:inline;font-size:1em;font-weight:500;line-height:1.2}
+.vstory .vprior{padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.vstory .vprior:last-child{border-bottom:0}
+blockquote.amendq{border-left:3px solid var(--accent);background:var(--code);padding:8px 12px;margin:6px 0;border-radius:0;font-size:.9em}
+.voteblock{border:1px solid var(--line);background:var(--card);border-radius:0;padding:14px 16px;margin-top:10px}
+.voteblock h3{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.74em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 8px;color:var(--muted)}
+.voteblock h3:first-child{margin-top:0}
+ul.vgrid{display:flex;flex-wrap:wrap;gap:6px 10px;padding:0;margin:0;list-style:none}
+ul.vgrid .voter{display:inline-flex;align-items:center;gap:7px;width:auto;flex-direction:row;text-align:left;padding:4px 10px 4px 5px;border-radius:2px;border:1px solid var(--line);background:var(--bg);font-size:.82em;margin:0}
+ul.vgrid .voter.v-yes{background:color-mix(in srgb,var(--accent2) 7%,var(--card));border-color:color-mix(in srgb,var(--accent2) 28%,var(--line))}
+ul.vgrid .voter.v-no{background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+ul.vgrid .voter img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 18%;margin:0;flex:none}
+ul.vgrid .voter .vn{font-size:1em;font-weight:500;line-height:1.2}
+.docsec{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0;background:var(--card);padding:18px 22px;margin:20px 0}
+.doccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
+.doccard{border:1px solid var(--line);border-radius:2px;background:var(--code);padding:11px 14px;box-shadow:none}
+.pn{border-top:2px solid var(--fg);padding-top:14px;margin-top:28px}
+
+/* Items index, Meetings list, Archive & Roster */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding:0;list-style:none;margin:14px 0 26px}
+.cardgrid li{border:1px solid var(--line);border-top:2px solid var(--fg);border-radius:0;background:var(--card);padding:16px 18px;box-shadow:none}
+.cardgrid li a{font-family:Charter,Georgia,serif;font-weight:700;font-size:1.05em;color:var(--fg);text-decoration:none}
+.cardgrid li a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+ul.issue-list{list-style:none;padding:0;margin:0 0 18px;border-top:1px solid var(--line)}
+ul.issue-list li{padding:9px 0;border-bottom:1px solid var(--line);line-height:1.45}
+ul.issue-list li a{text-decoration:none}
+ul.issue-list li a:hover b{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.yearbar .bar{border-radius:1px}
+.mfind input{border-radius:0;border:1px solid var(--line);border-color:color-mix(in srgb,var(--fg) 22%,transparent);background:var(--card);height:42px;padding:8px 13px}
+.yrail{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.yrail a{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:2px;padding:4px 9px;font-size:.8em;text-decoration:none}
+.yrail a:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+h2.ymark{border-top:2px solid var(--fg);border-bottom:0;padding-top:12px;margin:26px 0 8px;font-family:Charter,Georgia,serif;font-weight:700}
+a.mrow{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:11px 0;box-shadow:none}
+a.mrow[hidden]{display:none}
+a.mrow:hover .mt{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.viewtog{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 14px;border:0;border-radius:0;background:transparent;overflow:visible}
+.viewtog button{border-radius:2px;border:1px solid var(--ui-border);background:var(--card);color:var(--fg);padding:7px 14px;font:inherit;font-size:.86em;font-weight:600;cursor:pointer}
+.viewtog button+button{border-left:1px solid var(--ui-border)}
+.viewtog button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.bs-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.dx-lbl{margin:0;font-size:.88em;font-weight:600;color:var(--fg)}
+.dx-sel{font:inherit;font-size:.9em;height:38px;padding:0 12px;border:1px solid var(--ui-border);border-radius:0;background:var(--card);color:var(--fg)}
+.dx-find{flex:1 1 220px;font:inherit;font-size:.9em;height:38px;padding:0 12px;border:1px solid var(--ui-border);border-radius:0;background:var(--card);color:var(--fg)}
+.bs-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;font-size:.86em;color:var(--muted)}
+.bs-pager{display:flex;gap:6px;align-items:center;font-size:.86em}
+.bs-pager-bot{justify-content:flex-end;margin:10px 0 0}
+.bs-pgbtn{font:inherit;padding:4px 10px;border:1px solid var(--ui-border);border-radius:2px;background:var(--card);color:var(--fg);cursor:pointer}
+.bs-pgbtn:disabled{cursor:default;opacity:.55;border-color:var(--line)}
+.bs-pgnum{margin:0 4px;color:var(--muted)}
+.bs-tbl-wrap{overflow-x:auto}
+.bs-tbl{width:100%}
+.bs-tbl tr.bs-target{background:var(--code);box-shadow:inset 3px 0 0 var(--accent)}
+.bs-type{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.76em;font-weight:600;border:1px solid var(--line);background:var(--code);color:var(--fg);white-space:nowrap}
+details.rfold{border:0;border-top:2px solid var(--fg);border-radius:0;background:transparent;padding:12px 0;margin:0 0 14px}
+a.pchip{border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:5px 10px}
+a.pchip.mayor,a.pchip.vice{border-left:3px solid var(--accent)}
+
+/* Harmonized item-page 2-column broadsheet */
+main:has(.item-grid){max-width:1120px}
+main:has(.item-grid) .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:10px 0 8px}
+main:has(.item-grid) .kicker .mono{display:inline-flex;align-items:center;background:var(--code);border:1px solid var(--line);border-radius:2px;padding:3px 8px;font-size:.8em;font-weight:700;color:var(--fg);letter-spacing:.03em}
+.item-status-badge{display:inline-flex;align-items:center;border-radius:2px;padding:3px 9px;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.72em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:var(--code);color:var(--fg)}
+.item-status-green{background:color-mix(in srgb,var(--accent2) 10%,var(--card));border-color:color-mix(in srgb,var(--accent2) 32%,var(--line));color:var(--accent2)}
+.item-status-amber{background:color-mix(in srgb,#c78a1b 12%,var(--card));border-color:color-mix(in srgb,#c78a1b 36%,var(--line));color:#8c5d0b}
+.item-status-red{background:color-mix(in srgb,var(--accent) 10%,var(--card));border-color:color-mix(in srgb,var(--accent) 32%,var(--line));color:var(--accent)}
+@media(prefers-color-scheme:dark){
+.item-status-amber{color:#f0c46c}
+}
+main:has(.item-grid) h1{font-size:clamp(1.36rem,2.1vw,1.82rem);line-height:1.25;max-width:68ch;margin:4px 0 10px;overflow-wrap:break-word}
+.item-directed{margin:-2px 0 10px;font-size:.94em;line-height:1.45;color:var(--muted);max-width:68ch}
+.item-directed .dir-lab{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.78em;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.item-lead{margin:0 0 10px;font-size:.98em;line-height:1.5;color:var(--muted);max-width:68ch}
+.official-text{margin:0 0 14px;font-size:.86em}
+.official-text>summary{cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.82em;font-weight:600;color:var(--muted);padding:2px 0;user-select:none}
+.official-text>summary::-webkit-details-marker{display:none}
+.official-text>summary::before{content:'+ ';font-weight:700;color:var(--accent)}
+.official-text[open]>summary::before{content:'2 '}
+.official-text p{margin:8px 0 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:2px solid var(--muted);line-height:1.55;color:var(--muted)}
+.slot.slot-origin{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0;background:var(--card);padding:11px 15px;margin:10px 0 18px;box-shadow:none}
+.slot.slot-origin .slotlab{display:block;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.68em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.slot.slot-origin .slotval{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border:0;border-left:0;border-radius:0;background:transparent;padding:0;margin:0;box-shadow:none;font-size:.96em;line-height:1.48;color:var(--fg)}
+.slot.slot-origin .origin-copy{flex:1 1 240px;min-width:0}
+.sponsor-faces{display:inline-flex;align-items:center;flex-shrink:0;padding-left:2px}
+.sponsor-faces img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--card);margin-left:-7px;background:var(--code)}
+.sponsor-faces img:first-child{margin-left:0}
+.item-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:30px;align-items:start;margin:6px 0 10px}
+.item-grid.item-grid-single{grid-template-columns:minmax(0,1fr)}
+.item-main{min-width:0}
+.item-rail{min-width:0;display:flex;flex-direction:column;gap:16px;position:sticky;top:20px}
+.rail-lab,.item-main .slotlab,.item-rail .slotlab{display:block;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.item-main .slot,.item-rail .slot,.item-rail-card{border:0;border-top:2px solid var(--fg);border-radius:0;background:transparent;padding:10px 0 0;margin:0;box-shadow:none}
+.boiler-muted{display:none}
+.item-main .slot-history .slotval{border:0;border-left:0;background:transparent;padding:0;margin:0;box-shadow:none;display:flex;flex-direction:column;gap:12px}
+.item-main .slot-history .allvotes{display:flex;flex-direction:column;gap:12px}
+.item-main .outcome-primary{order:-1}
+.item-main .steps-collapse,.item-main .steps-inline,.item-main .record-notes{order:1}
+.item-main .slot-history .ostmt{display:block;background:color-mix(in srgb,var(--accent2) 6%,var(--card));border:1px solid color-mix(in srgb,var(--accent2) 28%,var(--line));border-left:3px solid var(--accent2);padding:12px 15px;margin:0;font-size:.96em;line-height:1.5}
+.item-main .allvotes .vstory~.ostmt{border-top:1px solid color-mix(in srgb,var(--accent2) 28%,var(--line));padding-top:12px;margin-top:0}
+.item-main .slot-history .ostmt b{color:var(--fg)}
+.item-main .ostmt-more{margin-top:6px;font-size:.84em;color:var(--muted)}
+.item-main .ostmt-more>summary{cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.86em;font-weight:600;color:var(--muted)}
+.item-main .ostmt-more>summary::-webkit-details-marker{display:none}
+.item-main .ostmt-more>summary::before{content:'+ '}
+.item-main .ostmt-more[open]>summary::before{content:'2 '}
+.item-main .slot-history details.vfold{margin-top:6px}
+.item-main .slot-history details.vfold.vfold-primary>summary{display:none}
+.item-main .slot-history details.vfold>summary{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.82em;font-weight:600;color:var(--accent);padding:4px 0}
+.item-main .voteblock>.vcredit{display:none}
+.item-main .vcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.item-main .vcol{padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:0}
+.item-main .vcol-yes{background:color-mix(in srgb,var(--accent2) 5%,var(--card));border-color:color-mix(in srgb,var(--accent2) 25%,var(--line))}
+.item-main .vcol-no{background:color-mix(in srgb,var(--accent) 5%,var(--card));border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.item-main .vcol h3{margin:0 0 10px;font-size:.74em;letter-spacing:.07em}
+.item-main .vcol-yes h3{color:var(--accent2)}
+.item-main .vcol-no h3{color:var(--accent)}
+.item-main .vcol .vgrid{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.item-main .vcol .vgrid .voter{width:100%;display:flex;flex-direction:row;align-items:center;gap:11px;padding:3px 0;border:0;border-radius:0;background:transparent;text-align:left;font-size:.98em;margin:0}
+.item-main .vcol .vgrid .voter img,.item-main .vcol .vgrid .voter .vinit{width:38px;height:38px;border-width:2px;flex:none;margin:0}
+.item-main .vcol .vgrid .voter .vn{display:inline;font-size:1em;font-weight:500;line-height:1.25;color:var(--fg);margin:0}
+.item-main .fpile{display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;margin:8px 0 4px;list-style:none}
+.item-main .fpile .voter{flex:0 0 auto;width:auto;max-width:none;display:inline-flex;flex-direction:row;align-items:center;text-align:left;gap:9px;padding:5px 13px 5px 6px;border-radius:2px;border:1px solid var(--line);background:var(--card);font-size:.94em;margin:0}
+.item-main .fpile .voter.v-yes{background:color-mix(in srgb,var(--accent2) 7%,var(--card));border-color:color-mix(in srgb,var(--accent2) 28%,var(--line))}
+.item-main .fpile .voter.v-no{background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+.item-main .fpile .voter img,.item-main .fpile .voter .vinit{width:34px;height:34px;border-width:2px;margin:0;flex:none}
+.item-main .fpile .voter .vn{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:inline;font-size:1em;font-weight:500;line-height:1.2;color:var(--fg);margin:0}
+.item-main .steps-collapse,.item-main .record-notes{border:1px solid var(--line);background:var(--card);padding:10px 14px;margin:0}
+.item-main .steps-collapse>summary,.item-main .record-notes>summary{cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.84em;font-weight:600;color:var(--fg);user-select:none}
+.item-main .steps-collapse>summary::-webkit-details-marker,.item-main .record-notes>summary::-webkit-details-marker{display:none}
+.item-main .steps-collapse>summary::before,.item-main .record-notes>summary::before{content:'+ ';font-weight:700;color:var(--accent)}
+.item-main .steps-collapse[open]>summary::before,.item-main .record-notes[open]>summary::before{content:'2 '}
+.item-main .steps-collapse[open]>summary,.item-main .record-notes[open]>summary{margin-bottom:10px}
+.item-main .steps-inline{border:1px solid var(--line);background:var(--card);padding:10px 14px}
+.item-main .steps-inline .rail-lab{color:var(--muted);font-size:.66em;margin-bottom:6px}
+.item-main .slot-history .vstory{margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item-main .slot-history .vprior{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--line);padding:10px 13px;margin:0;font-size:.88em;line-height:1.48}
+.item-main .slot-history .vprior.vamend{border-left:3px solid var(--accent);padding:10px 13px}
+.item-main .record-notes p.ohow{margin:8px 0 0;padding:8px 12px;background:color-mix(in srgb,var(--line) 22%,var(--bg));border-left:2px solid var(--muted);font-size:.85em;color:var(--muted);line-height:1.48}
+.item-main .record-notes p.ohow:first-of-type{margin-top:0}
+.item-main .docsec{margin:16px 0 0;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card)}
+.item-main .docsec .dochd2{margin-bottom:4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.doc-collapse{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.doc-collapse>summary{cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.82em;font-weight:600;color:var(--accent);padding:2px 0;user-select:none}
+.doc-collapse>summary::-webkit-details-marker{display:none}
+.doc-collapse>summary::before{content:'+ ';font-weight:700}
+.doc-collapse[open]>summary::before{content:'2 ';font-weight:700}
+.doc-collapse[open]>summary{margin-bottom:10px}
+.item-rail .slot-next .slotval{border:1px solid var(--line);border-left:3px solid var(--fg);border-radius:0;background:var(--card);padding:11px 13px;font-size:.88em;line-height:1.48;box-shadow:none}
+.item-rail .note-fold{margin-top:6px}
+.item-rail .note-fold>summary{cursor:pointer;list-style:none;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.84em;font-weight:600;color:var(--accent)}
+.item-rail .note-fold>summary::-webkit-details-marker{display:none}
+.item-rail .note-fold>summary::before{content:'+ '}
+.item-rail .note-fold[open]>summary::before{content:'2 '}
+.item-rail .note-fold span.ohow{display:block;margin-top:6px;padding:7px 9px;background:var(--code);border-left:2px solid var(--muted);font-size:.86em;color:var(--muted);line-height:1.45}
+.item-rail-btns{display:flex;flex-direction:column;gap:6px}
+.item-rail-btns .rail-btn{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;text-align:left;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.8em;font-weight:500;line-height:1.35;padding:8px 11px;text-decoration:none;cursor:pointer;margin:0}
+.item-rail-btns .rail-btn:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 4%,var(--card))}
+.item-rail-docs .doccards{display:flex;flex-direction:column;gap:8px;margin:0}
+.item-rail-docs .doccard{display:flex;flex-direction:column;gap:4px;padding:11px 12px;font-size:.86em;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:2px}
+.item-rail-docs .doccard a.doc-title-link{font-weight:700;font-size:1em;color:var(--fg);text-decoration:none;line-height:1.32}
+.item-rail-docs .doccard a.doc-title-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.item-rail-docs .doc-desc{margin:0;font-size:.88em;line-height:1.42;color:var(--muted)}
+.item-rail-docs .doc-actions{margin-top:3px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.82em;color:var(--muted)}
+.item-rail-docs a.doc-read-link,.item-rail-docs a.doc-orig-link{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){
+.item-grid{grid-template-columns:1fr;gap:22px}
+.item-rail{position:static}
+}
+
+/* Global broadsheet base for remaining document, trust, pipeline & board pages */
+main:has(table),main:has(.pipe),main:has(.stats),main:has(.tracks),main:has(.bchips),main:has(.bs-tbl){max-width:1060px}
+main>h2:not(.ymark):not(.hub-sec-head h2){border-top:2px solid var(--fg);border-bottom:0;padding-top:12px;margin:28px 0 10px;font-family:Charter,Georgia,serif;font-weight:700}
+.stat,.pipe .step,.trust li,.wcard,.tracks .tk,.memo,.ordercard,.oblig,.obanner,.stopcard,.bchips.portal a,.badgecase li,.honest,.almost,.seedrow{border-radius:0;border:1px solid var(--line);border-top:2px solid var(--fg);background:var(--card);box-shadow:none}
+.oblig,.obanner{border-top:1px solid var(--line);border-left:3px solid var(--accent2)}
+.stopcard,.honest{border-style:solid;border-top:2px solid var(--muted);background:var(--code)}
+.bchips.portal a{border-radius:0;border-top:2px solid var(--fg)}
+.bchips.portal a:hover{border-top-color:var(--accent)}
+.citebtn,.gobtn,.wpick .wbtn{border-radius:2px}
+main table:not(.dx){border-collapse:collapse;width:100%;border-top:2px solid var(--fg);border-bottom:1px solid var(--line);margin:14px 0 22px;font-size:.9em}
+main table:not(.dx) th{text-align:left;padding:8px 10px;font-size:.76em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--fg);background:var(--card)}
+main table:not(.dx) td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+main details:not(.sfold):not(.rfold):not(.official-text):not(.vfold):not(.note-fold):not(.ostmt-more){border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 0}
+
+.docbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+border:1px solid var(--line);border-radius:10px;background:var(--card);
+padding:8px 14px;margin:10px 0 18px;font-size:.9em}
+.docbar .sep{color:var(--line)}
+.docpage{border:1px solid var(--line);border-radius:12px;background:var(--card);
+padding:16px 20px;margin:14px 0}
+.doctext{white-space:pre-wrap;overflow-wrap:break-word;font-size:.95em;line-height:1.55}
+.pgnum{font-size:.72em;text-transform:uppercase;letter-spacing:.08em;
+color:var(--muted);margin-bottom:8px}.pgnum a{color:var(--muted);text-decoration:none}
+.scannote{border:1px dashed #c78a1b;border-left:4px solid #c78a1b;border-radius:10px;
+padding:12px 16px;background:var(--card)}
+.readmark{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);
+font-size:.82em;color:var(--muted)}
+.readmark.ok{color:inherit}
+.readmark a{font-weight:600}
