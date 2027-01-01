@@ -1,0 +1,723 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search · The Cambridge Record</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-src 'self' https://cambridgema.iqm2.com https://cambridgema.primegov.com; connect-src 'self' https://cloudflareinsights.com https://audit-intake.municipalrecord.workers.dev; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Search">
+<meta property="og:description" content="The public record of Cambridge, Massachusetts. Readable, searchable, free forever.">
+<meta property="og:site_name" content="The Cambridge Record">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cambridgerecord.org/search.html">
+<link rel="canonical" href="https://cambridgerecord.org/search.html">
+<meta property="og:image" content="https://cambridgerecord.org/og-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cambridge Record: the City Council and every board, readable. Built from the public record.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cambridgerecord.org/og-card.png?v=2">
+<meta name="description" content="The public record of Cambridge, Massachusetts. Readable, searchable, free forever.">
+<link rel="alternate" type="application/rss+xml" title="The Cambridge Record: the whole record" href="feed.xml">
+<link rel="stylesheet" href="style.css?v=5bb13ddf"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="phero-sub"><img class="bg" src="home-assets/city-hall-wide-1920.jpg" alt=""><div class="fade"></div><div class="phero-sub-inner"><a class="sub-brand" href="index.html"><span class="sub-brand-the">The</span>Cambridge Record</a><nav class="sub-nav" aria-label="Site"><a href="council/index.html">City&nbsp;Council</a><a href="meetings/upcoming.html">Upcoming</a><a href="items/index.html">Agenda&nbsp;Items</a><a href="boards/school-committee/index.html">School&nbsp;Committee</a><a href="boards/index.html">Boards</a><a href="search.html" aria-current="page">Search</a><a href="about.html">About</a></nav></div></header>
+<main id="main" data-pagefind-body><h1>Search the Public Record</h1>
+<p class="meta">99,576 council actions dating back to 1942.</p>
+<form class="search-bar-lg" onsubmit="loadDock();go();syncDocSearch(q.value.trim());return false;">
+  <input id="q" type="search" placeholder="e.g. bike lanes, AHO, Mass Ave zoning…" aria-label="Search the record" autofocus>
+  <select id="adv-sort" aria-label="Sort order">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+<div class="search-layout">
+  <aside class="filter-rail">
+    <div class="filter-rail-head">
+      <h2>Filters</h2>
+      <button type="button" class="reset-link" onclick="resetSearchAll()">Reset</button>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">Body</div>
+      <div class="chips" id="fb"><span class="dim" style="font-size:.8em">Loading…</span></div>
+      <div id="fboard-wrap" class="board-sub" style="display:none">
+        <input id="fb-q" class="filter-find" type="search" placeholder="Find a board or commission…" aria-label="Filter boards and commissions">
+        <div class="chips board-scroll" id="fboard"></div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">Year / Era</div>
+      <div class="era-pills" id="fera"><button type="button" class="era-pill on" data-era="" onclick="setEra('')">All years</button><button type="button" class="era-pill" data-era="2024-2026" onclick="setEra('2024-2026')">2024–2026</button><button type="button" class="era-pill" data-era="2020-2023" onclick="setEra('2020-2023')">2020–2023</button><button type="button" class="era-pill" data-era="2014-2019" onclick="setEra('2014-2019')">2014–2019</button><button type="button" class="era-pill" data-era="2004-2013" onclick="setEra('2004-2013')">2004–2013</button><button type="button" class="era-pill" data-era="1942-2003" onclick="setEra('1942-2003')">1942–2003</button></div>
+      <select id="fy" class="filter-select" aria-label="Filter by specific year"><option value="">All years</option></select>
+    </div>
+    <div class="filter-group" id="f-wrap">
+      <div class="filter-group-title">Record type</div>
+      <div class="chips" id="f"><span class="dim" style="font-size:.8em">Loading record types…</span></div>
+    </div>
+    <div class="filter-group" id="fsub-wrap" style="display:none">
+      <div class="filter-group-title" id="fsub-title">Subtype</div>
+      <div class="chips" id="fsub"></div>
+    </div>
+    <details id="det-proc" class="filter-group filter-details" open>
+      <summary>Outcome &amp; Votes</summary>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-proc" value="a"> Adopted / Ordained</span><span class="rc" id="rc-pa"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-proc" value="f"> Failed</span><span class="rc" id="rc-pf"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-proc" value="p"> Placed on file</span><span class="rc" id="rc-pp"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-proc" value="r"> Referred</span><span class="rc" id="rc-pr"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-proc" value="s"> Split roll-call vote</span><span class="rc" id="rc-ps"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-proc" value="c"> Charter Right exercised</span><span class="rc" id="rc-pc"></span></label>
+    </details>
+    <details id="det-coun" class="filter-group filter-details" open>
+      <summary>City Councillor</summary>
+      <select id="adv-councillor" class="filter-select" aria-label="Filter by City Councillor">
+        <option value="">Any Councillor</option>
+        <optgroup label="Current Council (2026–2027)">
+          <option value="siddiqui">Mayor Sumbul Siddiqui</option>
+          <option value="azeem">Vice Mayor Burhan Azeem</option>
+          <option value="al-zubi">Councillor Ayah Al-Zubi</option>
+          <option value="flaherty">Councillor Tim Flaherty</option>
+          <option value="mcgovern">Councillor Marc McGovern</option>
+          <option value="nolan">Councillor Patty Nolan</option>
+          <option value="simmons">Councillor E. Denise Simmons</option>
+          <option value="sobrinho-wheeler">Councillor Jivan Sobrinho-Wheeler</option>
+          <option value="zusy">Councillor Cathie Zusy</option>
+        </optgroup>
+        <optgroup label="Former Councillors (2004–2025)">
+          <option value="benzan">Dennis Benzan</option>
+          <option value="carlone">Dennis Carlone</option>
+          <option value="cheung">Leland Cheung</option>
+          <option value="davis">Henrietta Davis</option>
+          <option value="decker">Marjorie Decker</option>
+          <option value="devereux">Jan Devereux</option>
+          <option value="galluccio">Anthony Galluccio</option>
+          <option value="kelley">Craig A. Kelley</option>
+          <option value="maher">David Maher</option>
+          <option value="mallon">Alanna Mallon</option>
+          <option value="mazen">Nadeem Mazen</option>
+          <option value="murphy">Brian Murphy</option>
+          <option value="pickett">Joan Pickett</option>
+          <option value="reeves">Kenneth Reeves</option>
+          <option value="seidel">Sam Seidel</option>
+          <option value="sullivan">Michael Sullivan</option>
+          <option value="toner">Paul F. Toner</option>
+          <option value="toomey">Timothy J. Toomey</option>
+          <option value="vanbeuzekom">Minka vanBeuzekom</option>
+          <option value="ward">Larry Ward</option>
+          <option value="wilson">Ayesha M. Wilson</option>
+          <option value="zondervan">Quinton Zondervan</option>
+        </optgroup>
+      </select>
+    </details>
+    <details id="det-extra" class="filter-group filter-details" open>
+      <summary>Attachments &amp; History</summary>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-extra" value="v"> Has roll-call vote</span><span class="rc" id="rc-ev"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-extra" value="d"> Has PDF attachments</span><span class="rc" id="rc-ed"></span></label>
+      <label class="filter-opt"><span class="filter-opt-l"><input type="checkbox" name="f-extra" value="m"> Multiple meetings</span><span class="rc" id="rc-em"></span></label>
+    </details>
+    <div class="filter-group">
+      <div class="filter-group-title">Quick topics</div>
+      <div class="quick-topics"><button type="button" class="topic-pill" onclick="quickTopic('Alewife CSO')">Alewife CSO</button><button type="button" class="topic-pill" onclick="quickTopic('Broadway')">Broadway</button><button type="button" class="topic-pill" onclick="quickTopic('housing')">Housing</button><button type="button" class="topic-pill" onclick="quickTopic('zoning')">Zoning</button><button type="button" class="topic-pill" onclick="quickBody('school')">School Committee</button></div>
+    </div>
+  </aside>
+  <div class="search-results-col">
+    <div id="search-tabs" class="viewtog" style="margin-top:0" role="tablist" aria-label="Search scope">
+      <button type="button" id="tab-items" class="on" role="tab" aria-selected="true" onclick="setMode('items')">Titles, items &amp; meetings<span id="tab-items-cnt"></span></button>
+      <button type="button" id="tab-docs" role="tab" aria-selected="false" onclick="setMode('docs')">Inside documents (full text)</button>
+    </div>
+    <div id="pane-items">
+      <div id="r" aria-live="polite"></div>
+    </div>
+    <div id="pane-docs" data-pagefind-ignore style="display:none">
+      <p class="meta" style="margin:0 0 12px">Full text of every official letter, City Manager report, minutes PDF, and attachment on the record: every word, not just titles.</p>
+      <link rel="stylesheet" href="pagefind/pagefind-ui.css">
+      <style>
+      #docsearch{--pagefind-ui-primary:var(--accent);--pagefind-ui-text:var(--fg);
+      --pagefind-ui-background:var(--card);--pagefind-ui-border:var(--line);
+      --pagefind-ui-tag:var(--code);--pagefind-ui-border-width:1px;
+      --pagefind-ui-border-radius:2px;--pagefind-ui-font:inherit}
+      #docsearch mark{background:rgba(199,138,27,.35)}
+      </style>
+      <div id="docsearch"></div>
+      <script src="pagefind/pagefind-ui.js"></script>
+    </div>
+  </div>
+</div>
+<script>
+let IDX=null,BMETA={},bodyf='',boardf='',facet='All',yr='',eraf='',subf='',sortf='newest',counf='',procf=[],extraf=[],lim=100,showGaps=false,mode='items',pfUI=null,syncingDoc=false;
+const q=document.getElementById('q'),r=document.getElementById('r'),fb=document.getElementById('fb'),fboard=document.getElementById('fboard'),fboardW=document.getElementById('fboard-wrap'),fbq=document.getElementById('fb-q'),f=document.getElementById('f'),fW=document.getElementById('f-wrap'),fy=document.getElementById('fy'),fsub=document.getElementById('fsub'),fsubW=document.getElementById('fsub-wrap'),fsubT=document.getElementById('fsub-title'),tabCnt=document.getElementById('tab-items-cnt'),sortEl=document.getElementById('adv-sort'),counEl=document.getElementById('adv-councillor');
+const PROC_LABELS={a:'Adopted / Ordained',f:'Failed',p:'Placed on file',r:'Referred',s:'Split roll-call vote',c:'Charter Right'};
+const EXTRA_LABELS={v:'Has roll-call vote',d:'Has PDF attachments',m:'Multiple meetings'};
+const sp0=new URLSearchParams(location.search);
+const q0=sp0.get('q');if(q0)q.value=q0;
+if(sp0.get('mode')==='docs')mode='docs';
+if(sp0.get('sort')==='oldest'){sortf='oldest';if(sortEl)sortEl.value='oldest';}
+if(sp0.get('era'))eraf=sp0.get('era');
+if(sp0.get('councillor')){counf=sp0.get('councillor');if(counEl)counEl.value=counf;}
+if(sp0.get('proc')){procf=sp0.get('proc').split(',').filter(x=>PROC_LABELS[x]);document.querySelectorAll('input[name="f-proc"]').forEach(el=>{el.checked=procf.includes(el.value);});}
+if(sp0.get('extra')){extraf=sp0.get('extra').split(',').filter(x=>EXTRA_LABELS[x]);document.querySelectorAll('input[name="f-extra"]').forEach(el=>{el.checked=extraf.includes(el.value);});}
+if(sp0.get('body'))bodyf=sp0.get('body');
+if(sp0.get('board')){boardf=sp0.get('board');if(!bodyf)bodyf=(boardf==='School Committee'?'school':'boards');}
+if(sp0.get('type')){
+  const t0=sp0.get('type');
+  if(t0==='Boards'){if(!bodyf)bodyf='boards';}
+  else{facet=t0;if(!bodyf)bodyf='council';}
+}
+if(sp0.get('year'))yr=sp0.get('year');
+if(sp0.get('sub'))subf=sp0.get('sub');
+if(fbq)fbq.addEventListener('input',()=>renderBoardList());
+fetch('search_index.json?v=2').then(x=>x.json()).then(d=>{IDX=d;go()});
+fetch('boards_meta.json?v=2').then(x=>x.ok?x.json():{}).then(d=>{BMETA=d||{};if(IDX)go()}).catch(()=>{});
+const HAS_DOCK=true;
+const DOCK_FACET='Docket 1942\u20132003',DOCK_CAP=1000;
+let DOCK=null,dockPending=false,dockTotal=0;
+function loadDock(){if(!HAS_DOCK||DOCK||dockPending)return;dockPending=true;
+fetch('docket_index.json').then(x=>x.json()).then(d=>{DOCK=d;dockPending=false;go()})
+.catch(()=>{dockPending=false});}
+function dockSlug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+.replace(/^-+|-+$/g,'');}
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KC={"City Manager's Agenda":'c-cma','Policy Orders':'c-por',
+'Communications from City Officers':'c-cof','Resolutions':'c-res',
+'Applications & Petitions':'c-app','Ordinances':'c-ord',
+'Order':'c-por','Communication':'c-cof','Resolution':'c-res',
+'City Manager':'c-cma','Appointment':'c-cma','Ordinance':'c-ord',
+'Petition':'c-app','Notice':'c-app','Incorporation':'c-app'};
+const KL={'Communications from City Officers':'City Officers',
+'Applications & Petitions':'Apps & Petitions',
+"City Manager's Agenda":'City Manager',
+'Board of Zoning Appeal':'Zoning Appeal',
+'Cambridge Affordable Housing Trust':'Affordable Housing',
+'Mid Cambridge Neighborhood Conservation District Commission':'Mid Cambridge NCD',
+'Half Crown-Marsh Neighborhood Conservation District Commission':'Half Crown-Marsh',
+'Commission for Persons with Disabilities':'Disabilities Comm.',
+'Cambridge Redevelopment Authority':'Redevelopment Auth.',
+'Cambridge Commission on the Status of Women':'Status of Women',
+'Community Benefits Advisory Committee':'Community Benefits',
+'Police Review & Advisory Board':'Police Review Board',
+'Transit Advisory Committee':'Transit Advisory',
+'Central Square Advisory Committee':'Central Sq. Advisory',
+'Human Services & Veterans Committee':'Human Services'};
+function fmtD(d){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');
+return m?MON[+m[2]-1]+' '+(+m[3])+', '+m[1]:''}
+function splitSub(s,k,pre){
+if(!s)return [pre||'',''];
+let t=s.trim().replace(/^\d{4}-\d{2}-\d{2}\s+/,'');
+t=t.replace(/^(?:Late\s+)?Policy\s+Order\s+(?:re|regarding|relative\s+to)[:\s-]+/i,'');
+const lo=t.toLowerCase();
+let sub=pre||'';
+if(k==='Policy Orders'){
+  const poRules=[
+    [/^Asked\s+the\s+City\s+Manager\s+to\s+/i,'Manager request'],
+    [/^(?:The\s+)?City\s+Manager\s+(?:be\s+requested\s+to|is\s+(?:hereby\s+)?requested\s+to|work\s+with)\s+/i,'Manager request'],
+  ];
+  for(const [rx,lbl] of poRules){if(rx.test(t)){if(!sub)sub=lbl;t=t.replace(rx,'');break;}}
+  if(!sub){
+    if(/light(?:ing)?\s+(?:up\s+)?city\s+hall|illuminate\s+city\s+hall|fly\s+the\s+.{0,40}flag|flag\s+raising|proclaim(?:ing)?\s+|recogniz(?:e|ing)\s+.{0,45}(?:day|month|week|juneteenth|heritage|awareness)|thank\s+you.{0,10}celebration/.test(lo))sub='Recognition';
+    else if(/asked the city manager|city manager.*(?:requested|work with|directed|report back)|direct (?:the )?(?:city staff|commissioner)|proposal to (?:confer with|report back)|city solicitor engage/.test(lo))sub='Manager request';
+    else if(/\bh\.r\.\s*\d|\bfederal\b|\bcongress(?:ional)?\b|\bu\.s\.\s*(?:senate|house|representative)|water resources development act/.test(lo))sub='Federal legislation';
+    else if(/\bh\.\s*\d|\bs\.\s*\d|\bs\.d\.\s*\d|\bh\.d\.\s*\d|an act to |home rule petition|m\.g\.l\.|state legislation|massachusetts.*bill/.test(lo))sub='State legislation';
+    else if(/go on record|support of |support for |supporting |affirms its support|opposition to|urge |urging |encourage |reconsider |divestment|condemn|in support of|recognizing .* as |recognize .* as /.test(lo))sub='Council stance';
+    else if(/roundtable|working meeting|meeting scheduled.*cancel|special meeting|special summer meeting|reschedul/.test(lo))sub='Meeting / Schedule';
+    else if(/surveillance|2\.128\.060|shotspotter|soundthinking/.test(lo))sub='Surveillance review';
+    else if(/ordinance|special committee|city clerk|rules of the city council|charter|budget priority|appoint/.test(lo))sub='Governance';
+  }
+}else if(k==="City Manager's Agenda"){
+  const cmaRules=[
+    [/^(?:The\s+)?Manager['’]s\s+report\s+back\s+(?:on|regarding|relative\s+to)\s+/i,'Report / Update'],
+    [/^Report\s+back\s+(?:on|regarding|relative\s+to)\s+/i,'Report / Update'],
+    [/^(?:The\s+)?(?:re)?appointment(?:\s+(?:and|or)\s+(?:re)?appointment)?\s+of\s+/i,'Appointment'],
+    [/^(?:The\s+)?appropriation\s+of\s+/i,'Appropriation'],
+  ];
+  for(const [rx,lbl] of cmaRules){if(rx.test(t)){if(!sub)sub=lbl;t=t.replace(rx,'');break;}}
+  if(!sub&&/\bgrant\b/.test(lo))sub='Grant';
+}else if(k==='Applications & Petitions'){
+  if(/^A\s+zoning\s+petition\s+(?:from|by|regarding|relative\s+to|has\s+been\s+received\s+from)\s+/i.test(t)){if(!sub)sub='Zoning petition';t=t.replace(/^A\s+zoning\s+petition\s+(?:from|by|regarding|relative\s+to|has\s+been\s+received\s+from)\s+/i,'');}
+  else if(!sub){
+    if(/\bbanner/.test(lo))sub='Banner';
+    else if(/\bcurb\s+cut\b/.test(lo))sub='Curb cut';
+    else if(/\b(?:signs?|awning|canopy|projection)\b/.test(lo))sub='Sign / Awning';
+  }
+}else if(k==='Resolutions'){
+  t=t.replace(/^(?:Late\s+)?Resolution(?:\s+on\s+the\s+|:\s+|\s+for\s+|\s+)/i,'');
+  if(/^Thanks\s+to\s+/i.test(t)){if(!sub)sub='Thanks';t=t.replace(/^Thanks\s+to\s+/i,'');}
+  else if(/^Congratulations\s+to\s+/i.test(t)){if(!sub)sub='Congratulations';t=t.replace(/^Congratulations\s+to\s+/i,'');}
+  else if(!sub){
+    if(/\b(?:condolences?|death\s+of|in\s+memoriam|memory\s+of|passing\s+of)\b/.test(lo))sub='In memoriam';
+    else if(/\bretir/.test(lo))sub='Retirement';
+    else if(/\bbirthday\b/.test(lo))sub='Birthday';
+  }
+}else if(k==='Communications from City Officers'){
+  if(/^An?\s+presentation\s+(?:titled|relative\s+to|regarding|on)\s+/i.test(t)){if(!sub)sub='Presentation';t=t.replace(/^An?\s+presentation\s+(?:titled|relative\s+to|regarding|on)\s+/i,'');}
+}else if(k&&t.toLowerCase().startsWith(k.toLowerCase()+' ')){
+  const rest=t.slice(k.length+1).trim();
+  if(rest.length>=4)t=rest;
+}
+t=t.replace(/^"([^"]+)"$/,'$1').replace(/^the\s+/,'').replace(/^an?\s+(?=\d)/,'').replace(/^an?\s+/,'');
+t=t?t[0].toUpperCase()+t.slice(1):'';
+return [sub,t];}
+function formatRow(raw,k,sub,txt){
+const facts=[];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const add=(val)=>{if(val&&val.trim())facts.push(`<span class="hfact"><b>${esc(val.trim())}</b></span>`);};
+let out=txt;
+if(sub==='Banner'){
+  const subj=/\b(?:announcing|promoting|celebrating|for)\s+(.+?)(?:\s+from\s+[A-Z][a-z]+\.?\s+(?:\d{1,2},?\s*)?\d{4}|$)/i.exec(raw);
+  if(subj&&subj[1].trim().length>=6){
+    out=subj[1].trim().replace(/^["“”']|["“”']$/g,'').replace(/\s*\.$/,'');
+    if(out)out=out[0].toUpperCase()+out.slice(1);
+    const cnt=/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen|fifteen|sixteen|seventeen|eighteen|twenty)\s+(?:\(\d+\)\s+)?(?:single\s+)?temporary\s+(?:banner\s+pole\s+|pole\s+)?banners?/i.exec(raw);
+    if(cnt)add(cnt[1]+' banners');
+    const dr=/from\s+([A-Z][a-z]+\.?(?:\s+\d{1,2})?(?:,?\s*\d{4})?)\s+(?:through|to|until|-)\s+([A-Z][a-z]+\.?(?:\s+\d{1,2})?,?\s*\d{4})/i.exec(raw);
+    if(dr)add(dr[1]+' \u2013 '+dr[2]);
+    const loc=/\b(?:along|around|in)\s+([^,."]+?)(?:\s+(?:announcing|promoting|celebrating|from|between)|[.,]|$)/i.exec(raw);
+    if(loc&&loc[1].length<=55)add(loc[1]);
+  }
+}else if(sub==='Grant'||sub==='Appropriation'){
+  const m1=/^(?:the\s+)?appropriation(?:\s+and\s+authorization\s+to\s+borrow)?\s+(?:in\s+the\s+amount\s+of\s+)?(\$[\d,]+(?:\.\d{2})?)\s+(?:from\s+|to\s+provide\s+funds\s+for\s+|to\s+the\s+|for\s+)/i.exec(out);
+  const m2=/^(?:the\s+)?transfer\s+(?:in\s+the\s+amount\s+of\s+|of\s+)(\$[\d,]+(?:\.\d{2})?)\s+(?:from\s+|to\s+)/i.exec(out);
+  const m3=/^(?:re)?authorization\s+of\s+a\s+spending\s+limit\s+of\s+(\$[\d,]+(?:\.\d{2})?)\s+(?:for\s+)/i.exec(out);
+  const m=m1||m2||m3;
+  if(m){
+    let rest=out.slice(m[0].length).replace(/^the\s+/i,'').trim();
+    if(rest.length>=8){
+      out=rest[0].toUpperCase()+rest.slice(1);
+      add(m[1].replace(/\.00$/,''));
+    }
+  }
+}else if(sub==='Appointment'){
+  const ma=/^(?:the\s+)?(?:re)?appointment(?:\s+(?:or|and)\s+(?:re)?appointment)?\s+of\s+(?:the\s+following\s+(?:people|persons?)\s+)?(?:to\s+the\s+|as\s+members?\s+of\s+the\s+|as\s+)/i.exec(out);
+  if(ma){
+    let rest=out.slice(ma[0].length).trim();
+    if(rest.length>=6)out=rest[0].toUpperCase()+rest.slice(1);
+  }
+}
+return [out,facts];}
+function hi(t,terms){
+const lo=t.toLowerCase(),ranges=[];
+for(const w of terms){let i=0;while(true){const j=lo.indexOf(w,i);if(j<0)break;
+ranges.push([j,j+w.length]);i=j+1;}}
+ranges.sort((a,b)=>a[0]-b[0]);
+const merged=[];for(const r of ranges){
+if(merged.length&&r[0]<=merged[merged.length-1][1])
+merged[merged.length-1][1]=Math.max(merged[merged.length-1][1],r[1]);
+else merged.push(r);}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let out='',i=0;
+for(const [a,b] of merged){out+=esc(t.slice(i,a))+'<mark>'+esc(t.slice(a,b))+'</mark>';i=b;}
+return out+esc(t.slice(i));}
+function syncDocSearch(val){
+  if(syncingDoc)return;
+  syncingDoc=true;
+  try{
+    const inp=document.querySelector('#docsearch input');
+    if(!val){
+      const clr=document.querySelector('#docsearch .pagefind-ui__search-clear');
+      if(clr)clr.click();
+      else if(inp&&inp.value!==''){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));}
+    }else if(pfUI){
+      if(!inp||inp.value!==val)pfUI.triggerSearch(val);
+    }else if(inp&&inp.value!==val){
+      inp.value=val;inp.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+  }finally{syncingDoc=false;}
+}
+function setMode(m){
+  mode=(m==='docs')?'docs':'items';
+  const ti=document.getElementById('tab-items'),td=document.getElementById('tab-docs'),
+        pi=document.getElementById('pane-items'),pd=document.getElementById('pane-docs');
+  if(ti&&td){
+    ti.classList.toggle('on',mode==='items');ti.setAttribute('aria-selected',mode==='items'?'true':'false');
+    td.classList.toggle('on',mode==='docs');td.setAttribute('aria-selected',mode==='docs'?'true':'false');
+  }
+  if(pi)pi.style.display=(mode==='items')?'':'none';
+  if(pd)pd.style.display=(mode==='docs')?'':'none';
+  if(mode==='docs'&&q.value.trim())syncDocSearch(q.value.trim());
+  syncUrl();
+}
+function inEra(d,era){
+  if(!era)return true;
+  const y=parseInt((d||'').slice(0,4),10);
+  if(!y)return false;
+  const pts=era.split('-');
+  return y>=+pts[0]&&y<=+pts[1];
+}
+function syncEraPills(){
+  document.querySelectorAll('#fera .era-pill').forEach(b=>{
+    b.classList.toggle('on',(b.dataset.era||'')===eraf);
+  });
+}
+function setEra(e){
+  eraf=(eraf===e&&e!=='')?'':e;
+  yr='';
+  if(eraf==='1942-2003')loadDock();
+  lim=100;setMode('items');syncEraPills();go();
+}
+function matchProc(e,pf){
+  if(!pf.length)return true;
+  const pr=e.pr||'';
+  const statuses=pf.filter(x=>x==='a'||x==='f'||x==='p'||x==='r');
+  const mods=pf.filter(x=>x==='s'||x==='c');
+  if(statuses.length&&!statuses.some(x=>pr.includes(x)))return false;
+  if(mods.length&&!mods.every(x=>pr.includes(x)))return false;
+  return true;
+}
+function matchExtra(e,ef){
+  if(!ef.length)return true;
+  const pr=e.pr||'';
+  return ef.every(x=>pr.includes(x));
+}
+function matchCoun(e,cf){
+  if(!cf)return true;
+  const cn=e.cn||'';
+  return cn?cn.split('|').includes(cf):false;
+}
+function counLabel(cf){
+  if(!cf||!counEl)return cf;
+  const opt=counEl.querySelector(`option[value="${cf}"]`);
+  return opt?opt.textContent:cf;
+}
+function clearControlsUI(){
+  procf=[];extraf=[];counf='';eraf='';
+  document.querySelectorAll('input[name="f-proc"],input[name="f-extra"]').forEach(el=>{el.checked=false;});
+  if(counEl)counEl.value='';
+  syncEraPills();
+}
+function quickTopic(val){
+  q.value=val;bodyf='';boardf='';facet='All';yr='';subf='';clearControlsUI();lim=100;setMode('items');loadDock();go();syncDocSearch(val);
+}
+function quickBody(b){
+  q.value='';bodyf=b;boardf='';facet='All';yr='';subf='';clearControlsUI();lim=100;setMode('items');go();syncDocSearch('');
+}
+function resetSearchAll(){
+  q.value='';bodyf='';boardf='';facet='All';yr='';subf='';sortf='newest';if(sortEl)sortEl.value='newest';clearControlsUI();lim=100;showGaps=false;if(fbq)fbq.value='';setMode('items');go();syncDocSearch('');
+}
+function removeProc(v){
+  procf=procf.filter(x=>x!==v);
+  document.querySelectorAll('input[name="f-proc"]').forEach(el=>{if(el.value===v)el.checked=false;});
+  lim=100;go();
+}
+function removeExtra(v){
+  extraf=extraf.filter(x=>x!==v);
+  document.querySelectorAll('input[name="f-extra"]').forEach(el=>{if(el.value===v)el.checked=false;});
+  lim=100;go();
+}
+function toggleGaps(){showGaps=!showGaps;go();}
+function pickSub(s){subf=(subf===s?'':s);lim=100;setMode('items');go();}
+const BODY_LABELS={'':'All bodies','council':'City Council','school':'School Committee','boards':'Boards & Commissions'};
+function entryBody(e){return e.g==='Boards'?(e.k==='School Committee'?'school':'boards'):'council';}
+let lastBoards=[];
+function renderBoardList(){
+  if(!fboard)return;
+  const fq=(fbq?fbq.value:'').trim().toLowerCase();
+  const list=fq?lastBoards.filter(([n])=>n.toLowerCase().includes(fq)||(KL[n]||'').toLowerCase().includes(fq)):lastBoards;
+  fboard.innerHTML=list.map(([n,c])=>
+    `<a href="#" data-b="${n.replace(/"/g,'&quot;')}" title="${n.replace(/"/g,'&quot;')}" class="${boardf===n?'on':''}"><span>${KL[n]||n}</span><span class="rc">${c.toLocaleString()}</span></a>`
+  ).join('')||'<span class="dim" style="font-size:.8em">No matching boards.</span>';
+  for(const a of fboard.querySelectorAll('a'))a.onclick=ev=>{ev.preventDefault();boardf=(boardf===a.dataset.b?'':a.dataset.b);subf='';lim=100;setMode('items');go()};
+}
+function syncUrl(){
+  const p=new URLSearchParams();
+  if(q.value.trim())p.set('q',q.value.trim());
+  if(mode==='docs')p.set('mode','docs');
+  if(sortf==='oldest')p.set('sort','oldest');
+  if(bodyf)p.set('body',bodyf);
+  if(boardf)p.set('board',boardf);
+  if(facet&&facet!=='All')p.set('type',facet);
+  if(eraf)p.set('era',eraf);
+  if(yr)p.set('year',yr);
+  if(subf)p.set('sub',subf);
+  if(procf.length)p.set('proc',procf.join(','));
+  if(counf)p.set('councillor',counf);
+  if(extraf.length)p.set('extra',extraf.join(','));
+  const qs=p.toString();
+  history.replaceState(null,'',qs?'?'+qs:location.pathname);
+}
+const SYNS={bik:['bik','bicycl','cycl'],bicycl:['bik','bicycl','cycl'],cycl:['cycl','bicycl','bik'],councilor:['councilor','councillor'],councillor:['councillor','councilor'],marijuana:['marijuana','cannabis'],cannabis:['cannabis','marijuana']};
+function stemW(w){if(w.length<4)return w;const s=w.replace(/(?:ians?|ations?|itions?|ments?|ings?|edly|ies|ers|ors|ed|es|al|ly|ic|er|or|e|s)$/,'');return s.length>=3?s:w.slice(0,Math.min(w.length,4));}
+function buildTermMatchers(ts){
+  return ts.map(t=>{
+    const cl=t.replace(/[^a-z0-9]/g,'');
+    if(cl.length<4)return s=>s.includes(t);
+    const st=stemW(cl),rs=(SYNS[st]||SYNS[cl]||[st]).filter(r=>r.length>=3);
+    const rx=rs.length?new RegExp('(?:^|[^a-z0-9])(?:'+rs.join('|')+')'):null;
+    return s=>s.includes(t)||(rx?rx.test(s):false);
+  });
+}
+function go(){if(!IDX)return;
+syncUrl();
+const terms=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+const tms=buildTermMatchers(terms);
+const hasQuery=terms.length>0;
+const hits=[];
+if(hasQuery){
+  for(const e of IDX){
+    const ti=(e.t+' '+(e.T||'')).toLowerCase(),bo=(e.t+' '+(e.T||'')+' '+e.s).toLowerCase(),
+    hay=(e.t+' '+(e.T||'')+' '+e.s+' '+(e.x||'')).toLowerCase();
+    if(tms.every(fn=>fn(hay))){
+      e._r=tms.every(fn=>fn(ti))?2:(tms.every(fn=>fn(bo))?1:0);
+      hits.push(e);
+    }
+  }
+}else{
+  for(const e of IDX){e._r=0;hits.push(e);}
+}
+dockTotal=0;
+const wantDock=hasQuery||eraf==='1942-2003'||facet===DOCK_FACET;
+if(wantDock&&!DOCK)loadDock();
+if(wantDock&&DOCK){const S=DOCK.s;
+for(const d of DOCK.e){const tx=d[3].toLowerCase();
+if(hasQuery&&!tms.every(fn=>fn(tx)))continue;
+dockTotal++;if(dockTotal>DOCK_CAP)continue;
+const sec=S[d[1]];
+hits.push({t:d[3],s:sec+' \u2116'+d[2],k:d[5]||sec,g:DOCK_FACET,_r:0,
+d:d[4]?d[0]+'-'+d[4]:String(d[0]),
+u:'docket/'+d[0]+'.html#'+dockSlug(sec)+'-'+d[2]});}}
+const preHits=hits.filter(e=>inEra(e.d,eraf)&&(!yr||yr.split(',').includes((e.d||'').slice(0,4)))&&matchProc(e,procf)&&matchExtra(e,extraf)&&matchCoun(e,counf));
+const yrHits=preHits;
+const bCounts={council:0,school:0,boards:0};
+for(const e of yrHits)bCounts[entryBody(e)]++;
+if(fb){
+  fb.innerHTML=[['',yrHits.length],['council',bCounts.council],['school',bCounts.school],['boards',bCounts.boards]].map(([k,c])=>
+    `<a href="#" data-body="${k}" class="${bodyf===k?'on':''}"><span>${BODY_LABELS[k]}</span><span class="rc">${c.toLocaleString()}</span></a>`
+  ).join('');
+  for(const a of fb.querySelectorAll('a'))a.onclick=ev=>{
+    ev.preventDefault();bodyf=a.dataset.body;boardf='';facet='All';subf='';lim=100;if(fbq)fbq.value='';setMode('items');go();
+  };
+}
+const hitsAdv=hits.filter(e=>matchProc(e,procf)&&matchExtra(e,extraf)&&matchCoun(e,counf));
+const bHits=bodyf?hitsAdv.filter(e=>entryBody(e)===bodyf):hitsAdv;
+const bYrHits=bodyf?yrHits.filter(e=>entryBody(e)===bodyf):yrHits;
+if(fboardW){
+  if(bodyf==='boards'){
+    const bdMap={};
+    for(const e of bYrHits)bdMap[e.k]=(bdMap[e.k]||0)+1;
+    lastBoards=Object.keys(bdMap).sort((a,b)=>bdMap[b]-bdMap[a]).map(n=>[n,bdMap[n]]);
+    if(boardf&&!(boardf in bdMap))boardf='';
+    fboardW.style.display='';
+    renderBoardList();
+  }else{
+    fboardW.style.display='none';
+    boardf='';
+  }
+}
+const bdHits=boardf?bHits.filter(e=>e.k===boardf):bHits;
+const bdYrHits=boardf?bYrHits.filter(e=>e.k===boardf):bYrHits;
+if(fW){
+  if(bodyf==='school'||bodyf==='boards'){
+    fW.style.display='none';
+    facet='All';
+  }else{
+    fW.style.display='';
+    const councilYr=bdYrHits.filter(e=>e.g!=='Boards');
+    const groups={};for(const e of councilYr)groups[e.g]=(groups[e.g]||0)+1;
+    const names=Object.keys(groups).sort((a,b)=>groups[b]-groups[a]);
+    if(!(facet in groups)&&facet!=='All')facet='All';
+    f.innerHTML=[['All',bdYrHits.length],...names.map(n=>[n,groups[n]])].map(([n,c])=>
+      `<a href="#" data-f="${n}" title="${n.replace(/"/g,'&quot;')}" class="${facet===n?'on':''}"><span>${KL[n]||n}</span><span class="rc">${c.toLocaleString()}</span></a>`).join('');
+    for(const a of f.querySelectorAll('a'))a.onclick=ev=>{ev.preventDefault();facet=a.dataset.f;if(facet!=='All'&&!bodyf)bodyf='council';subf='';lim=100;setMode('items');go()};
+  }
+}
+const fHitsRaw=facet==='All'?bdHits:bdHits.filter(e=>e.g===facet);
+const fHits=fHitsRaw.filter(e=>inEra(e.d,eraf));
+const yrs={};for(const e of fHits){const y=(e.d||'').slice(0,4);if(/^\d{4}$/.test(y))yrs[y]=(yrs[y]||0)+1;}
+const yNames=Object.keys(yrs).sort((a,b)=>b.localeCompare(a));
+if(yr&&!(yr in yrs))yr='';
+if(fy){
+  const allYrLbl=eraf?`All in ${eraf.replace('-','\u2013')} (${fHits.length.toLocaleString()})`:`All years (${fHits.length.toLocaleString()})`;
+  fy.innerHTML=`<option value="">${allYrLbl}</option>`+
+    yNames.map(y=>`<option value="${y}"${y===yr?' selected':''}>${y} (${yrs[y].toLocaleString()})</option>`).join('');
+}
+const baseShow=fHits.filter(e=>!yr||yr.split(',').includes((e.d||'').slice(0,4)));
+// Update live counts for Outcome & Votes and Attachments & History
+const scopeForCounts=hits.filter(e=>(!bodyf||entryBody(e)===bodyf)&&(!boardf||e.k===boardf)&&(facet==='All'||e.g===facet)&&inEra(e.d,eraf)&&(!yr||yr.split(',').includes((e.d||'').slice(0,4)))&&matchCoun(e,counf));
+for(const pk of ['a','f','p','r','s','c']){
+  const el=document.getElementById('rc-p'+pk);
+  if(el){
+    const cnt=scopeForCounts.filter(e=>matchExtra(e,extraf)&&(e.pr||'').includes(pk)).length;
+    el.textContent=cnt.toLocaleString();
+  }
+}
+for(const ek of ['v','d','m']){
+  const el=document.getElementById('rc-e'+ek);
+  if(el){
+    const cnt=scopeForCounts.filter(e=>matchProc(e,procf)&&(e.pr||'').includes(ek)).length;
+    el.textContent=cnt.toLocaleString();
+  }
+}
+const subs={};
+const hasNarrow=Boolean(hasQuery||bodyf||boardf||facet!=='All'||eraf||yr||procf.length||extraf.length||counf);
+if(hasNarrow){
+  for(const e of baseShow){const [sb]=splitSub(e.T||e.t,e.k,e.sub);if(sb)subs[sb]=(subs[sb]||0)+1;}
+}
+const subNames=Object.keys(subs).sort((a,b)=>subs[b]-subs[a]);
+if(subf&&!(subf in subs))subf='';
+if(fsub&&fsubW){
+  if(fsubT)fsubT.textContent=(bodyf==='school'||bodyf==='boards')?'Document type':'Subtype';
+  if(subNames.length){
+    fsubW.style.display='';
+    fsub.innerHTML=[['All',baseShow.length],...subNames.map(n=>[n,subs[n]])].map(([n,c])=>
+      `<a href="#" data-s="${n==='All'?'':n}" class="${(n==='All'?!subf:subf===n)?'on':''}"><span>${n}</span><span class="rc">${c.toLocaleString()}</span></a>`).join('');
+    for(const a of fsub.querySelectorAll('a'))a.onclick=ev=>{ev.preventDefault();subf=a.dataset.s;lim=100;setMode('items');go()};
+  }else{
+    fsubW.style.display='none';
+    fsub.innerHTML='';
+  }
+}
+const show=subf?baseShow.filter(e=>splitSub(e.T||e.t,e.k,e.sub)[0]===subf):baseShow;
+if(tabCnt)tabCnt.textContent=' ('+show.length.toLocaleString()+')';
+const codeNum=t=>{const m=/-(\d+)/.exec(t||'');return m?+m[1]:0;};
+if(sortf==='oldest'){
+  show.sort((a,b)=>String(a.d||'9999').localeCompare(String(b.d||'9999'))||(codeNum(a.t)-codeNum(b.t)));
+}else{
+  show.sort((a,b)=>(b._r-a._r)||String(b.d||'').localeCompare(String(a.d||''))||(codeNum(b.t)-codeNum(a.t)));
+}
+const PFX={'Policy Orders':'POR','Resolutions':'RES',"City Manager's Agenda":'CMA',
+'Applications & Petitions':'APP','Communications from City Officers':'COF','Ordinances':'ORD'};
+let rows=show;
+let gapCount=0;
+if(!hasQuery&&!subf&&yr&&PFX[facet]&&show.length){
+  const pfx=PFX[facet];
+  const present=new Set(show.map(e=>codeNum(e.t)).filter(Boolean));
+  const emitted=new Set();
+  const note=+yr>=2026?'Not published on any agenda (skipped in PrimeGov sequence)':'Not published on any agenda';
+  const out=[];
+  let prevN=null;
+  const emitGaps=(hiN,loN)=>{
+    const miss=[];
+    for(let n=hiN;n>=loN;n--){if(!present.has(n)&&!emitted.has(n)){miss.push(n);emitted.add(n);}}
+    if(!miss.length)return;
+    gapCount+=miss.length;
+    if(miss.length>=3){
+      out.push({_gap:true,t:`${pfx} ${yr}-${miss[miss.length-1]}\u2013${miss[0]}`,k:facet,T:`${miss.length} numbers not published on any agenda`+(+yr>=2026?' (skipped in PrimeGov sequence)':'')});
+    }else{
+      for(const n of miss)out.push({_gap:true,t:`${pfx} ${yr}-${n}`,k:facet,T:note});
+    }
+  };
+  for(const e of show){
+    const n=codeNum(e.t);
+    if(prevN!==null&&n&&prevN-n>1)emitGaps(prevN-1,n+1);
+    out.push(e);
+    if(n)prevN=prevN===null?n:Math.min(prevN,n);
+  }
+  rows=showGaps?out:show;
+}
+const scopeLbl=boardf?(KL[boardf]||boardf):(facet!=='All'?(KL[facet]||facet):(bodyf?BODY_LABELS[bodyf]:'records'));
+const yrLbl=yr?(' in '+yr):(eraf?(' in '+eraf.replace('-','–')):'');
+const label=(subf?subf+' · ':'')+scopeLbl+yrLbl;
+const gapNote=gapCount?` &middot; ${gapCount} unpublished number${gapCount===1?'':'s'} <button type="button" class="af-clear" onclick="toggleGaps()">${showGaps?'Hide skipped':'Show in list'}</button>`:'';
+const af=[];
+if(hasQuery)af.push(`<button type="button" class="af-chip" onclick="q.value='';lim=100;go();syncDocSearch('')">“${q.value.trim().replace(/&/g,'&amp;').replace(/</g,'&lt;')}” &times;</button>`);
+if(bodyf)af.push(`<button type="button" class="af-chip" onclick="bodyf='';boardf='';facet='All';subf='';lim=100;go()">${BODY_LABELS[bodyf]} &times;</button>`);
+if(boardf)af.push(`<button type="button" class="af-chip" onclick="boardf='';subf='';lim=100;go()">${KL[boardf]||boardf} &times;</button>`);
+if(eraf)af.push(`<button type="button" class="af-chip" onclick="eraf='';syncEraPills();lim=100;go()">${eraf.replace('-','–')} &times;</button>`);
+if(yr)af.push(`<button type="button" class="af-chip" onclick="yr='';lim=100;go()">${yr} &times;</button>`);
+if(facet!=='All')af.push(`<button type="button" class="af-chip" onclick="facet='All';subf='';lim=100;go()">${KL[facet]||facet} &times;</button>`);
+if(subf)af.push(`<button type="button" class="af-chip" onclick="subf='';lim=100;go()">${subf} &times;</button>`);
+for(const pv of procf)af.push(`<button type="button" class="af-chip" onclick="removeProc('${pv}')">${PROC_LABELS[pv]||pv} &times;</button>`);
+if(counf)af.push(`<button type="button" class="af-chip" onclick="counf='';if(counEl)counEl.value='';lim=100;go()">${counLabel(counf).replace(/&/g,'&amp;').replace(/</g,'&lt;')} &times;</button>`);
+for(const ev of extraf)af.push(`<button type="button" class="af-chip" onclick="removeExtra('${ev}')">${EXTRA_LABELS[ev]||ev} &times;</button>`);
+const afBar=af.length?`<div class="active-filters">${af.join('')}${af.length>1?'<button type="button" class="af-clear" onclick="resetSearchAll()">Clear all</button>':''}</div>`:'';
+const scopeKey=boardf||(bodyf==='school'?'School Committee':'');
+const bm=scopeKey&&BMETA[scopeKey];
+const escH=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const scopeCard=bm?`<div class="scope-card"><div class="scope-head"><span class="scope-title">${escH(scopeKey)}</span><a class="scope-link" href="${bm.u}">Open full board page &rarr;</a></div>${bm.f?`<div class="scope-former">${escH(bm.f)}</div>`:''}${bm.c||bm.m?`<div class="scope-meta">${escH(bm.c||'')}${bm.c&&bm.m?' &middot; ':''}${bm.m?`${escH(bm.m)} (<a href="missing-minutes.html">Missing minutes</a>)`:''}</div>`:''}${bm.h?`<div class="scope-hole">${escH(bm.h)}</div>`:''}</div>`:'';
+const sumTxt=show.length?`Showing ${Math.min(lim,show.length).toLocaleString()} of ${show.length.toLocaleString()} ${label}${gapNote}`:`No matching ${label}`;
+const docJump=hasQuery?`<button type="button" class="af-clear" onclick="setMode('docs')">Search inside documents &rarr;</button>`:'';
+const head=`${afBar}${scopeCard}<div class="search-summary"><span>${sumTxt}</span>${docJump}</div>`;
+let shownReal=0;
+const slice=[];
+for(const e of rows){
+  if(!e._gap){if(shownReal>=lim)break;shownReal++;}
+  else if(shownReal>=lim)break;
+  slice.push(e);
+}
+const shortCode=(c,d)=>{
+  if(!c)return '';
+  const m=/^[A-Z]+\s+(\d{4})-(\d+[a-z]?(?:\u2013\d+)?)$/i.exec(c);
+  if(m&&(!d||(d||'').slice(0,4)===m[1]))return '#'+m[2];
+  return c;
+};
+const TONE_CLS={g:'item-status-green',a:'item-status-amber',r:'item-status-red'};
+function bodyName(e){
+  if(e.g===DOCK_FACET)return 'City Clerk Docket';
+  if(e.g==='Boards')return e.k||'Board';
+  return 'City Council';
+}
+r.innerHTML=head+(slice.length?slice.map(e=>{
+if(e._gap){
+return `<div class="res-row res-gap">
+<div class="res-top"><div class="res-badges"><span class="res-code">${escH(e.t)}</span><span class="itemchip c-x"><span class="dot"></span><span class="lbl">Not published</span></span></div></div>
+<p class="res-title">${escH(e.T)}</p></div>`;}
+const isScCode=!e.T&&/^SC\s+/i.test(e.t||'')&&Boolean(e.s);
+const rawTitle=isScCode?e.s:(e.T||e.t);
+const [sub,txt0]=splitSub(rawTitle,e.k,e.sub);
+const [txt,facts]=formatRow(rawTitle,e.k,sub,txt0);
+const code=(e.T||isScCode)?e.t:'';
+const pr=e.pr||'';
+const stBadge=e.st?`<span class="item-status-badge ${TONE_CLS[e.tn]||'item-status-neutral'}">${escH(e.st)}</span>`:'';
+const metaParts=[bodyName(e),fmtD(e.d)||((e.d||'').slice(0,4))].filter(Boolean);
+const extraMeta=[];
+if(e.sp)extraMeta.push(hi(e.sp,terms));
+if(pr.includes('d'))extraMeta.push('PDF attached');
+if(pr.includes('m'))extraMeta.push('Multiple meetings');
+const factsRow=(facts.length||extraMeta.length)?`<div class="res-facts">${facts.concat(extraMeta).join(' &middot; ')}</div>`:'';
+const snipRow=(e.s&&!isScCode)?`<p class="res-sub">${hi(e.s,terms)}</p>`:'';
+return `<div class="res-row">
+<div class="res-top">
+  <div class="res-badges">${code?`<span class="res-code">${escH(code)}</span>`:''}<span class="itemchip ${KC[e.k]||'c-x'}" title="${escH(e.k||'')}"><span class="dot"></span><span class="lbl">${escH(KL[e.k]||e.k)}</span></span>${sub?`<button type="button" class="subchip${subf===sub?' on':''}" aria-pressed="${subf===sub?'true':'false'}" title="Filter by ${escH(sub)}" onclick="pickSub('${sub.replace(/'/g,"\'")}')">${escH(sub)}</button>`:''}${stBadge}</div>
+  <span class="res-meta">${escH(metaParts.join(' · '))}</span>
+</div>
+<h3 class="res-title"><a href="${e.u}">${hi(txt,terms)}</a></h3>${factsRow}${snipRow}</div>`;}).join('')
+:`<p class="meta">No matches in titles or item summaries. Remove a filter above or check <button type="button" class="af-clear" onclick="setMode('docs')">Inside documents (full text) &rarr;</button>.</p>`);
+if(show.length>lim)r.innerHTML+=`<button type="button" class="show-more-btn" onclick="lim+=200;go()">Show more (${(show.length-lim).toLocaleString()} remaining)</button>`;
+if(wantDock&&HAS_DOCK&&dockPending)r.innerHTML+=
+'<p class="meta">Still loading the 1942\u20132003 docket\u2026</p>';
+if(wantDock&&dockTotal>DOCK_CAP)r.innerHTML+=`<p class="meta">The docket has
+${dockTotal.toLocaleString()} matches for this; the first ${DOCK_CAP.toLocaleString()}
+are listed. Narrow the search to see the rest.</p>`}
+syncEraPills();
+if(fy)fy.addEventListener('change',()=>{yr=fy.value;lim=100;setMode('items');go()});
+if(sortEl)sortEl.addEventListener('change',()=>{sortf=sortEl.value;lim=100;setMode('items');go()});
+if(counEl)counEl.addEventListener('change',()=>{counf=counEl.value;lim=100;setMode('items');go()});
+document.querySelectorAll('input[name="f-proc"]').forEach(el=>el.addEventListener('change',()=>{
+  procf=Array.from(document.querySelectorAll('input[name="f-proc"]:checked')).map(x=>x.value);
+  lim=100;setMode('items');go();
+}));
+document.querySelectorAll('input[name="f-extra"]').forEach(el=>el.addEventListener('change',()=>{
+  extraf=Array.from(document.querySelectorAll('input[name="f-extra"]:checked')).map(x=>x.value);
+  lim=100;setMode('items');go();
+}));
+q.addEventListener('input',()=>{lim=100;loadDock();go();syncDocSearch(q.value.trim())});
+if(q.value)loadDock();
+const stabs=Array.from(document.querySelectorAll('#search-tabs button'));
+stabs.forEach((b,idx)=>b.addEventListener('keydown',ev=>{
+  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){
+    ev.preventDefault();
+    const nx=stabs[(idx+(ev.key==='ArrowRight'?1:stabs.length-1))%stabs.length];
+    nx.focus();nx.click();
+  }
+}));
+if(window.PagefindUI){
+  pfUI=new PagefindUI({element:'#docsearch',pageSize:10,showImages:false,showSubResults:true,translations:{placeholder:'Search every word inside reports, letters, minutes, and PDFs…'}});
+  const dsEl=document.getElementById('docsearch');
+  if(dsEl){
+    dsEl.addEventListener('input',ev=>{
+      if(!syncingDoc&&ev.target&&ev.target.matches('input')&&q.value!==ev.target.value){
+        q.value=ev.target.value;lim=100;loadDock();go();
+      }
+    });
+    dsEl.addEventListener('click',ev=>{
+      if(!syncingDoc&&ev.target&&ev.target.closest('.pagefind-ui__search-clear')){
+        setTimeout(()=>{if(q.value!==''){q.value='';lim=100;go();}},0);
+      }
+    });
+  }
+  if(q0)syncDocSearch(q0);
+}else{
+  document.getElementById('docsearch').innerHTML=
+    '<p class="meta">The document index has not been built yet.</p>';
+}
+setMode(mode);
+</script></main>
+<footer>
+<div class="frow frow-top"><span>Assembled from the public record: the City Clerk's files and the city's meeting portals</span><span>Unofficial, not affiliated with the City of Cambridge</span></div>
+<div class="frow frow-credits">Member photos: City of Cambridge &amp; Cambridge Public Schools · Attendance rosters from official minutes and roll calls</div>
+<div class="frow flinks"><a href="about.html">About this project</a> <a href="data/index.html">The data</a> <a href="sources.html">Sources</a> <a href="accuracy.html">Accuracy audit</a> <a href="corrections.html">Corrections</a> <span class="fl-fb"><a href="https://github.com/municipalrecord/cambridge-record/issues/new?title=Error%20on%20/search.html&labels=error&body=Page%3A%20/search.html%0A%0AWhat%27s%20wrong%20%28what%20does%20the%20page%20say%2C%20and%20what%20does%20the%20official%20record%20say%3F%29%3A%0A%0A">Report an error on this page</a> (<a href="mailto:corrections@municipalrecord.org?subject=Error%20on%20/search.html&body=Page%3A%20/search.html%0A%0A%0A">or email us</a>)</span> <span>Part of <a href="https://municipalrecord.org">Municipal Record</a></span></div>
+</footer></body></html>

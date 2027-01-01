@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Docket, 1942–2003 · The Cambridge Record</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-src 'self' https://cambridgema.iqm2.com https://cambridgema.primegov.com; connect-src 'self' https://cloudflareinsights.com https://audit-intake.municipalrecord.workers.dev; base-uri 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="The Docket, 1942–2003">
+<meta property="og:description" content="Every Cambridge City Council action 1942–2003, transcribed from the City Clerk&#x27;s annual index volumes, including what the city never scanned.">
+<meta property="og:site_name" content="The Cambridge Record">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cambridgerecord.org/docket/index.html">
+<link rel="canonical" href="https://cambridgerecord.org/docket/index.html">
+<meta property="og:image" content="https://cambridgerecord.org/og-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cambridge Record: the City Council and every board, readable. Built from the public record.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cambridgerecord.org/og-card.png?v=2">
+<meta name="description" content="Every Cambridge City Council action 1942–2003, transcribed from the City Clerk&#x27;s annual index volumes, including what the city never scanned.">
+<link rel="alternate" type="application/rss+xml" title="The Cambridge Record: the whole record" href="../feed.xml">
+<link rel="stylesheet" href="../style.css?v=5bb13ddf"><style>
+main:has(.dk-years),main:has(ol.docket),main:has(.strwrap){max-width:1060px}
+.dk-lede{max-width:66ch}
+.dk-mast{border-bottom:3px double var(--accent);margin:6px 0 2px}
+.dk-mast h1{font-size:clamp(2.2rem,6vw,3.2rem);margin:0 0 6px}
+.dk-sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;
+ border-bottom:1px solid var(--accent);padding:22px 0 6px;margin-bottom:6px}
+.dk-sec h2{margin:0;font-size:1.15em}
+.dk-chip{font-family:ui-monospace,Menlo,monospace;font-size:.68em;
+ background:var(--code);color:var(--muted);padding:2px 8px;border-radius:2px;
+ white-space:nowrap}
+ol.docket{list-style:none;margin:0 0 8px;padding:0}
+ol.docket li{display:grid;grid-template-columns:3.4rem 1fr 3.6rem;gap:12px;
+ padding:5px 0;border-bottom:1px solid var(--line);font-size:.86em}
+/* the live site's type chips, at ledger density: same colors, same dot,
+   sized to sit inside a row among 1,400 others */
+ol.docket .chip{display:inline-flex;align-items:center;gap:4px;
+ border:1px solid;border-radius:999px;padding:0 6px 0 5px;font-size:.68rem;
+ font-weight:600;line-height:1.5;vertical-align:1px;
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+ol.docket .chip .dot{width:6px;height:6px;border-radius:50%;flex:none}
+.dk-sec .chip{display:inline-flex;align-items:center;gap:5px;
+ border:1px solid;border-radius:999px;padding:0 8px 0 6px;font-size:.66em;
+ font-weight:600;line-height:1.7;
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.dk-sec .chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dk-no{font-family:ui-monospace,Menlo,monospace;font-size:.82em;
+ color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;
+ padding-top:2px}
+.dk-dt{font-family:ui-monospace,Menlo,monospace;font-size:.78em;
+ color:var(--muted);text-align:right;white-space:nowrap;padding-top:3px;
+ font-variant-numeric:tabular-nums}
+.dk-dt.dim{color:var(--muted)}
+.dk-ref{display:block;font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.76em;color:var(--muted);margin-top:3px}
+#dk-tbl td.dk-dt{text-align:left;white-space:nowrap;width:78px}
+#dk-tbl td.dk-tp{white-space:nowrap;width:130px}
+.dk-out{margin-left:8px;font-size:.74em;color:var(--muted);
+ border:1px solid var(--line);border-radius:9px;padding:0 6px}
+.dk-sp{margin-left:8px;font-size:.82em;color:var(--muted);white-space:nowrap}
+.dk-sp::before{content:'§ ';opacity:.7}
+.dk-more{margin-left:3px;font-size:.85em}
+.dk-vt{margin-left:7px;font-size:.78em;color:var(--accent2);
+border:1px solid var(--line);border-radius:9px;padding:0 6px;white-space:nowrap}
+.dk-vt::after{content:' aye';font-size:.9em}
+.dk-vt.roll{color:var(--fg);border-color:var(--accent2)}
+.dk-vt.roll::after{content:' roll call';font-size:.9em}
+.dk-vt.roll.lost{color:var(--accent);border-color:var(--accent)}
+.dk-vt.roll.lost::after{content:' defeated';font-size:.9em}
+.unc{color:var(--accent);font-size:.8em}
+a.scan{font-family:ui-monospace,Menlo,monospace;font-size:.76em;
+ text-decoration:none;border:1px solid currentColor;border-radius:2px;
+ padding:1px 6px;margin-left:6px;white-space:nowrap}
+.noscan{font-family:ui-monospace,Menlo,monospace;font-size:.76em;
+ color:var(--accent);border:1px dashed var(--accent);border-radius:2px;
+ padding:1px 6px;margin-left:6px;white-space:nowrap;cursor:help}
+tr.hole,li.hole{background:var(--dk-hole)}
+tr.hole .dk-tx,li.hole .dk-tx{color:var(--accent);font-style:italic;font-size:.92em}
+/* arrived from search: say which row was meant */
+ol.docket li:target,#dk-tbl tr:target,#dk-tbl tr.bs-target{background:var(--code);
+ box-shadow:inset 3px 0 0 var(--accent2);scroll-margin-top:70px}
+:root{--dk-hole:#fbf1ef}
+@media(prefers-color-scheme:dark){:root{--dk-hole:#2b1f1e}}
+.dk-note{font-size:.85em;color:var(--muted);max-width:66ch;margin:14px 0}
+.dk-years{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+ gap:12px;padding:0;list-style:none;margin:14px 0 22px}
+.dk-years li{border:1px solid var(--line);border-top:2px solid var(--fg);border-radius:0;
+ padding:12px 14px;background:var(--card)}
+.dk-years li:hover{border-top-color:var(--accent)}
+.dk-years a{font-weight:700;font-size:1.18em;text-decoration:none;
+ font-family:var(--serif);color:var(--fg)}
+.dk-years li:hover a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dk-years .k{display:block;color:var(--muted);font-size:.78em;margin-top:3px}
+.dk-dec-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.dk-dec-nav a{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.78em;font-weight:600;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:2px}
+.dk-dec-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.dk-dec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:4px;margin:22px 0 10px;scroll-margin-top:70px}
+.dk-dec-head h3{margin:0;font-family:Charter,Georgia,var(--serif);font-size:1.08em;font-weight:700;color:var(--fg)}
+.dk-dec-head .dk-dec-meta{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.76em;color:var(--muted)}
+.dk-years li{position:relative;overflow:hidden}
+.dk-yr-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.dk-yr-flag{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;font-size:.66em;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:1px 5px;border-radius:2px}
+.dk-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.dk-bar i{display:block;height:100%;background:var(--accent2);opacity:.7}
+.statrow a.st{text-decoration:none;color:inherit}
+.statrow a.st:hover{border-top-color:var(--accent)}
+.statrow a.st:hover .k{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.statrow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.statrow .st{border:1px solid var(--line);border-top:2px solid var(--fg);border-radius:0;
+ padding:12px 16px;background:var(--card);text-align:center;flex:1;min-width:130px}
+.statrow .st .n{font-family:var(--serif);font-size:1.6em;font-weight:700;display:block}
+.statrow .st .k{color:var(--muted);font-size:.8em}
+.dk-banner{border:0;border-left:3px solid var(--accent);
+ border-radius:0;padding:12px 16px;margin:14px 0;font-size:.9em;
+ background:var(--code);line-height:1.5}
+/* the structure chart: a fixed label rail beside a percentage-positioned
+   plot, so a bar's left/width is just its years over the whole span */
+.strwrap{overflow-x:auto;margin:22px 0 6px;
+ scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.strwrap::-webkit-scrollbar{height:6px}
+.strwrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.strtable{display:flex;min-width:720px}
+.strlabels{flex:0 0 208px}
+.strplot{flex:1;position:relative}
+.strlab,.strrow{height:26px;display:flex;align-items:center}
+.strlab{font-size:.78em;justify-content:flex-end;padding-right:12px;
+ text-align:right;line-height:1.2;color:var(--fg)}
+.strlab .n{color:var(--muted);font-size:.85em;margin-left:6px;
+ font-variant-numeric:tabular-nums}
+.strhead{height:30px;font-size:.7em;color:var(--muted);position:relative}
+.strhead span{position:absolute;transform:translateX(-50%);
+ font-family:ui-monospace,Menlo,monospace}
+/* the closing tick sits on the plot's right edge — centre it and half
+   the label hangs outside the scroll box */
+.strhead span.end{transform:translateX(-100%)}
+.strrow{position:relative}
+.strbar{position:absolute;height:11px;border-radius:2px;
+ background:var(--accent2);opacity:.85}
+.strdot{position:absolute;width:7px;height:7px;border-radius:50%;
+ background:var(--muted);margin-left:-3px}
+/* the band marks a year, not the year labels above it */
+.strband{position:absolute;top:30px;bottom:0;background:var(--dk-hole);
+ border-left:1px dashed var(--accent);border-right:1px dashed var(--accent)}
+.strchart{position:relative}
+.streras{display:flex;font-size:.7em;color:var(--muted);margin-top:2px;
+ text-transform:uppercase;letter-spacing:.08em}
+.streras div{border-top:2px solid var(--line);padding-top:4px;
+ padding-right:8px}
+.strkey{display:flex;flex-wrap:wrap;gap:14px;font-size:.78em;
+ color:var(--muted);margin:10px 0 0}
+.strkey i{display:inline-block;width:22px;height:8px;border-radius:2px;
+ background:var(--accent2);opacity:.85;margin-right:6px;vertical-align:1px}
+.strkey i.dot{width:7px;height:7px;border-radius:50%;
+ background:var(--muted);opacity:1}
+.strkey i.band{background:var(--dk-hole);border:1px dashed var(--accent)}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="phero-sub"><img class="bg" src="../home-assets/city-hall-wide-1920.jpg" alt=""><div class="fade"></div><div class="phero-sub-inner"><a class="sub-brand" href="../index.html"><span class="sub-brand-the">The</span>Cambridge Record</a><nav class="sub-nav" aria-label="Site"><a href="../council/index.html">City&nbsp;Council</a><a href="../meetings/upcoming.html">Upcoming</a><a href="../items/index.html" aria-current="page">Agenda&nbsp;Items</a><a href="../boards/school-committee/index.html">School&nbsp;Committee</a><a href="../boards/index.html">Boards</a><a href="../search.html">Search</a><a href="../about.html">About</a></nav></div></header>
+<main id="main" data-pagefind-body><div class="crumb" data-pagefind-ignore><a href='../items/index.html'>Agenda Items</a> ▸ The Docket (1942–2003)</div>
+<h1>The Docket, 1942–2003</h1>
+<p class='lead dk-lede'>Every City Council action from 1942 to 2003, transcribed from the City Clerk's annual index volumes before the city's digital records began. For 2004 onward, browse <a href='../items/index.html'>Agenda Items</a>.</p>
+<div class='statrow'>
+<span class='st'><span class='n'>99,576</span><span class='k'>council actions</span></span>
+<span class='st'><span class='n'>62,539</span><span class='k'>linked to city scans</span></span>
+<span class='st'><span class='n'>62</span><span class='k'>years (1942–2003)</span></span>
+<span class='st'><span class='n'>21</span><span class='k'>clerk's sections</span></span>
+</div>
+<div class='hub-sec-head'><h2>Browse by year</h2>
+<span class='hub-sec-meta'>1942–2003</span></div>
+<nav class='dk-dec-nav' aria-label='Jump to decade'><a href='#dec-1940s'>1940s</a><a href='#dec-1950s'>1950s</a><a href='#dec-1960s'>1960s</a><a href='#dec-1970s'>1970s</a><a href='#dec-1980s'>1980s</a><a href='#dec-1990s'>1990s</a><a href='#dec-2000s'>2000s</a></nav>
+<div id='dec-1940s' class='dk-dec-head'><h3>1940s</h3><span class='dk-dec-meta'>Clerk's index volumes · 9,460 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='1942.html'>1942</a></div><span class='k'>1,123 actions · 22 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:2%'></i></span></li><li><div class='dk-yr-top'><a href='1943.html'>1943</a></div><span class='k'>1,025 actions · 32 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li><li><div class='dk-yr-top'><a href='1944.html'>1944</a></div><span class='k'>977 actions · 32 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li><li><div class='dk-yr-top'><a href='1945.html'>1945</a></div><span class='k'>1,112 actions · 42 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:4%'></i></span></li><li><div class='dk-yr-top'><a href='1946.html'>1946</a></div><span class='k'>1,347 actions · 38 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li><li><div class='dk-yr-top'><a href='1947.html'>1947</a></div><span class='k'>1,391 actions · 20 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:1%'></i></span></li><li><div class='dk-yr-top'><a href='1948.html'>1948</a></div><span class='k'>1,168 actions · 75 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:6%'></i></span></li><li><div class='dk-yr-top'><a href='1949.html'>1949</a></div><span class='k'>1,317 actions · 10 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:1%'></i></span></li></ul><div id='dec-1950s' class='dk-dec-head'><h3>1950s</h3><span class='dk-dec-meta'>Clerk's index volumes · 12,338 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='1950.html'>1950</a></div><span class='k'>1,332 actions · 30 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:2%'></i></span></li><li><div class='dk-yr-top'><a href='1951.html'>1951</a></div><span class='k'>1,400 actions · 57 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:4%'></i></span></li><li><div class='dk-yr-top'><a href='1952.html'>1952</a></div><span class='k'>1,376 actions · 1 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:0%'></i></span></li><li><div class='dk-yr-top'><a href='1953.html'>1953</a></div><span class='k'>1,462 actions · 54 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:4%'></i></span></li><li><div class='dk-yr-top'><a href='1954.html'>1954</a></div><span class='k'>1,139 actions · 29 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li><li><div class='dk-yr-top'><a href='1955.html'>1955</a></div><span class='k'>1,224 actions · 46 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:4%'></i></span></li><li><div class='dk-yr-top'><a href='1956.html'>1956</a></div><span class='k'>1,077 actions · 25 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:2%'></i></span></li><li><div class='dk-yr-top'><a href='1957.html'>1957</a></div><span class='k'>1,152 actions · 44 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:4%'></i></span></li><li><div class='dk-yr-top'><a href='1958.html'>1958</a></div><span class='k'>1,146 actions · 32 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li><li><div class='dk-yr-top'><a href='1959.html'>1959</a></div><span class='k'>1,030 actions · 27 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li></ul><div id='dec-1960s' class='dk-dec-head'><h3>1960s</h3><span class='dk-dec-meta'>Clerk's index volumes · 12,567 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='1960.html'>1960</a></div><span class='k'>940 actions · 13 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:1%'></i></span></li><li><div class='dk-yr-top'><a href='1961.html'>1961</a></div><span class='k'>1,038 actions · 31 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:3%'></i></span></li><li><div class='dk-yr-top'><a href='1962.html'>1962</a></div><span class='k'>1,101 actions · 20 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:2%'></i></span></li><li><div class='dk-yr-top'><a href='1963.html'>1963</a></div><span class='k'>1,256 actions · 27 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:2%'></i></span></li><li><div class='dk-yr-top'><a href='1964.html'>1964</a></div><span class='k'>1,239 actions · 22 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:2%'></i></span></li><li><div class='dk-yr-top'><a href='1965.html'>1965</a></div><span class='k'>1,416 actions · 11 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:1%'></i></span></li><li><div class='dk-yr-top'><a href='1966.html'>1966</a></div><span class='k'>1,423 actions · 18 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:1%'></i></span></li><li><div class='dk-yr-top'><a href='1967.html'>1967</a></div><span class='k'>1,424 actions · 14 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:1%'></i></span></li><li><div class='dk-yr-top'><a href='1968.html'>1968</a></div><span class='k'>1,404 actions · Index only</span><span class='dk-bar' aria-hidden='true'><i style='width:0%'></i></span></li><li><div class='dk-yr-top'><a href='1969.html'>1969</a></div><span class='k'>1,326 actions · 277 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:21%'></i></span></li></ul><div id='dec-1970s' class='dk-dec-head'><h3>1970s</h3><span class='dk-dec-meta'>Clerk's index volumes · 12,599 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='1970.html'>1970</a><span class='dk-yr-flag' title='Incomplete volume in the city scans'>Partial</span></div><span class='k'>292 actions · 292 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1971.html'>1971</a></div><span class='k'>1,365 actions · 322 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:24%'></i></span></li><li><div class='dk-yr-top'><a href='1972.html'>1972</a></div><span class='k'>1,316 actions · 1,008 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:77%'></i></span></li><li><div class='dk-yr-top'><a href='1973.html'>1973</a></div><span class='k'>1,521 actions · 1,070 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:70%'></i></span></li><li><div class='dk-yr-top'><a href='1974.html'>1974</a></div><span class='k'>1,543 actions · 1,507 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:98%'></i></span></li><li><div class='dk-yr-top'><a href='1975.html'>1975</a></div><span class='k'>1,513 actions · 1,486 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:98%'></i></span></li><li><div class='dk-yr-top'><a href='1976.html'>1976</a></div><span class='k'>1,378 actions · 1,308 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:95%'></i></span></li><li><div class='dk-yr-top'><a href='1977.html'>1977</a><span class='dk-yr-flag' title='Incomplete volume in the city scans'>Partial</span></div><span class='k'>659 actions · 641 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:97%'></i></span></li><li><div class='dk-yr-top'><a href='1978.html'>1978</a></div><span class='k'>1,412 actions · 1,354 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:96%'></i></span></li><li><div class='dk-yr-top'><a href='1979.html'>1979</a></div><span class='k'>1,600 actions · 1,544 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:96%'></i></span></li></ul><div id='dec-1980s' class='dk-dec-head'><h3>1980s</h3><span class='dk-dec-meta'>Clerk's index volumes · 15,817 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='1980.html'>1980</a></div><span class='k'>1,426 actions · 1,380 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:97%'></i></span></li><li><div class='dk-yr-top'><a href='1981.html'>1981</a></div><span class='k'>1,476 actions · 1,476 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1982.html'>1982</a></div><span class='k'>1,365 actions · 1,365 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1983.html'>1983</a></div><span class='k'>1,453 actions · 1,439 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:99%'></i></span></li><li><div class='dk-yr-top'><a href='1984.html'>1984</a></div><span class='k'>1,599 actions · 1,598 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1985.html'>1985</a></div><span class='k'>1,655 actions · 1,653 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1986.html'>1986</a></div><span class='k'>1,489 actions · 1,459 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:98%'></i></span></li><li><div class='dk-yr-top'><a href='1987.html'>1987</a></div><span class='k'>1,776 actions · 1,774 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1988.html'>1988</a></div><span class='k'>1,731 actions · 1,451 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:84%'></i></span></li><li><div class='dk-yr-top'><a href='1989.html'>1989</a></div><span class='k'>1,847 actions · 1,806 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:98%'></i></span></li></ul><div id='dec-1990s' class='dk-dec-head'><h3>1990s</h3><span class='dk-dec-meta'>Clerk's index volumes · 26,311 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='1990.html'>1990</a></div><span class='k'>2,259 actions · 2,254 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1991.html'>1991</a></div><span class='k'>2,292 actions · 2,283 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1992.html'>1992</a></div><span class='k'>2,047 actions · 1,791 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:87%'></i></span></li><li><div class='dk-yr-top'><a href='1993.html'>1993</a></div><span class='k'>2,045 actions · 1,803 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:88%'></i></span></li><li><div class='dk-yr-top'><a href='1994.html'>1994</a></div><span class='k'>2,347 actions · 2,337 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1995.html'>1995</a></div><span class='k'>2,451 actions · 2,434 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:99%'></i></span></li><li><div class='dk-yr-top'><a href='1996.html'>1996</a></div><span class='k'>2,878 actions · 2,597 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:90%'></i></span></li><li><div class='dk-yr-top'><a href='1997.html'>1997</a></div><span class='k'>3,805 actions · 3,777 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:99%'></i></span></li><li><div class='dk-yr-top'><a href='1998.html'>1998</a></div><span class='k'>3,320 actions · 3,310 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:100%'></i></span></li><li><div class='dk-yr-top'><a href='1999.html'>1999</a></div><span class='k'>2,867 actions · 2,595 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:91%'></i></span></li></ul><div id='dec-2000s' class='dk-dec-head'><h3>2000s</h3><span class='dk-dec-meta'>2000–2003 · Clerk's index volumes · 10,484 actions</span></div><ul class='dk-years'><li><div class='dk-yr-top'><a href='2000.html'>2000</a></div><span class='k'>2,767 actions · 2,739 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:99%'></i></span></li><li><div class='dk-yr-top'><a href='2001.html'>2001</a></div><span class='k'>2,826 actions · 2,783 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:98%'></i></span></li><li><div class='dk-yr-top'><a href='2002.html'>2002</a></div><span class='k'>2,470 actions · 2,456 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:99%'></i></span></li><li><div class='dk-yr-top'><a href='2003.html'>2003</a></div><span class='k'>2,421 actions · 2,398 scanned</span><span class='dk-bar' aria-hidden='true'><i style='width:99%'></i></span></li></ul>
+<details class='rail-charge-fold' style='margin-top:20px'>
+<summary>How to read the Docket: gaps, scans &amp; sources</summary>
+<p><b>Gaps &amp; un-scanned papers.</b> A number missing from a section's sequence shows as a hole. A missing run longer than 50 is the clerk renumbering rather than a lost document, and shows as one ⤳ row. The 1970 and 1977 volumes are incomplete in the city's scans. From 1969 to 2003, a row marked <span class='noscan'>not scanned</span> is a paper the city's digitization skipped: the index entry survives, while the document itself is only on paper at City Hall.</p>
+<p><b>Sections &amp; Plan E history.</b> The clerk's sections and numbering are kept as written. After 2003, committee sections give way to the item codes the clerk still numbers by today. The charter itself stayed Plan E (adopted by referendum in 1940, first council and city manager took office January 1942) until it was amended in 2021 and amended by substitution in 2025.</p>
+<p><b>Sources &amp; continuity.</b> Entries for 1942–2003 are transcribed from the City Clerk's index volumes at the city's legislative archive; <span class='unc'>[?]</span> marks an uncertain reading of the handwriting. For 2004 onward, browse <a href='../items/index.html'>Agenda Items</a>; for 2002–present meeting packets, browse <a href='../council/meetings.html'>City Council Meetings</a>.</p>
+</details></main>
+<footer>
+<div class="frow frow-top"><span>Assembled from the public record: the City Clerk's files and the city's meeting portals</span><span>Unofficial, not affiliated with the City of Cambridge</span></div>
+<div class="frow frow-credits">Member photos: City of Cambridge &amp; Cambridge Public Schools · Attendance rosters from official minutes and roll calls</div>
+<div class="frow flinks"><a href="../about.html">About this project</a> <a href="../data/index.html">The data</a> <a href="../sources.html">Sources</a> <a href="../accuracy.html">Accuracy audit</a> <a href="../corrections.html">Corrections</a> <span class="fl-fb"><a href="https://github.com/municipalrecord/cambridge-record/issues/new?title=Error%20on%20/docket/index.html&labels=error&body=Page%3A%20/docket/index.html%0A%0AWhat%27s%20wrong%20%28what%20does%20the%20page%20say%2C%20and%20what%20does%20the%20official%20record%20say%3F%29%3A%0A%0A">Report an error on this page</a> (<a href="mailto:corrections@municipalrecord.org?subject=Error%20on%20/docket/index.html&body=Page%3A%20/docket/index.html%0A%0A%0A">or email us</a>)</span> <span>Part of <a href="https://municipalrecord.org">Municipal Record</a></span></div>
+</footer></body></html>
